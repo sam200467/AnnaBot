@@ -10,6 +10,7 @@ module.exports = [
   require("./aj30.cjs"),
   require("./aj50.cjs"),
   require("./fit30.cjs"),
+  require("./maip50.cjs"),
   require("./song.cjs"),
   require("./search.cjs"),
   require("./chart.cjs"),

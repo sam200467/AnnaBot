@@ -1,0 +1,665 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-siyuan: "Mai Siyuan", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --font-torus: "Mai Torus", "Segoe UI", Arial, sans-serif;
+  --font-rodin: "Mai Rodin", "Mai Siyuan", sans-serif;
+  --circle-pink: #f93eac;
+}
+
+html, body {
+  width: 1400px;
+  height: 1600px;
+  overflow: hidden;
+  background: #ff79c9;
+  font-family: var(--font-siyuan);
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  position: relative;
+  width: 1400px;
+  height: 1600px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 44%, #ffe5f3 0%, #ff93d5 46%, #ff47b8 100%);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 1400px;
+  height: 1600px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.bg[src=""], .bg:not([src]) {
+  display: none;
+}
+
+/* ── 顶部玩家信息区（对齐 Yuri-YuzuChaN/maimaiDX circle 坐标） ── */
+.header {
+  position: relative;
+  width: 1400px;
+  height: 220px;
+  z-index: 2;
+}
+
+.logo {
+  position: absolute;
+  left: 14px;
+  top: 60px;
+  width: 249px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.logo[src=""], .logo:not([src]) {
+  display: none;
+}
+
+.plate-wrap {
+  position: absolute;
+  left: 300px;
+  top: 60px;
+  width: 800px;
+  height: 130px;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  width: 800px;
+  height: 130px;
+  object-fit: fill;
+  border-radius: 8px;
+}
+
+.plate[src=""], .plate:not([src]) {
+  display: none;
+}
+
+.plate-wrap.no-plate {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 224, 242, 0.92));
+  border-radius: 12px;
+  border: 2px solid rgba(249, 62, 172, 0.35);
+}
+
+.icon {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.icon[src=""], .icon:not([src]) {
+  display: none;
+}
+
+.dx-rating-wrap {
+  position: absolute;
+  left: 135px;
+  top: 12px;
+  width: 186px;
+  height: 35px;
+}
+
+.dx-rating-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 186px;
+  height: 35px;
+  object-fit: fill;
+}
+
+.dx-rating-wrap.has-star .dx-rating-bg {
+  width: 170px;
+}
+
+.dx-rating-star {
+  position: absolute;
+  left: 155px;
+  top: 0;
+  width: 21px;
+  height: 35px;
+  object-fit: contain;
+  display: none;
+}
+
+.dx-rating-wrap.has-star .dx-rating-star {
+  display: block;
+}
+
+.dx-rating-bg[src=""], .dx-rating-bg:not([src]),
+.dx-rating-star[src=""], .dx-rating-star:not([src]) {
+  display: none;
+}
+
+.dx-rating-digits {
+  position: absolute;
+  left: 85px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.dx-rating-wrap.has-star .dx-rating-digits {
+  left: 80px;
+  top: 10px;
+  height: 17px;
+}
+
+.dx-rating-digit {
+  width: 17px;
+  height: 20px;
+  margin-right: -2px;
+  object-fit: contain;
+}
+
+.dx-rating-wrap.has-star .dx-rating-digit {
+  width: 14px;
+  height: 17px;
+  margin-right: -1px;
+}
+
+.dx-rating-fallback {
+  font-family: var(--font-torus);
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #ff4fb8, #8c52ff);
+  border-radius: 6px;
+  padding: 2px 10px;
+  line-height: 28px;
+}
+
+.class-plate {
+  position: absolute;
+  left: 320px;
+  top: 0;
+  width: 90px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.class-plate[src=""], .class-plate:not([src]) {
+  display: none;
+}
+
+.name-bar {
+  position: absolute;
+  left: 135px;
+  top: 55px;
+  width: 272px;
+  height: 42px;
+}
+
+.name-bg {
+  position: absolute;
+  inset: 0;
+  width: 272px;
+  height: 42px;
+  object-fit: fill;
+}
+
+.name-bg[src=""], .name-bg:not([src]) {
+  display: none;
+}
+
+.name-bar.no-bg {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.player-name {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 178px;
+  height: 40px;
+  line-height: 40px;
+  font-family: var(--font-siyuan);
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.course-plate {
+  position: absolute;
+  left: 325px;
+  top: 60px;
+  width: 80px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.course-plate[src=""], .course-plate:not([src]) {
+  display: none;
+}
+
+.shougou-wrap {
+  position: absolute;
+  left: 135px;
+  top: 100px;
+  width: 270px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shougou-bg {
+  position: absolute;
+  inset: 0;
+  width: 270px;
+  height: 27px;
+  object-fit: fill;
+}
+
+.shougou-bg[src=""], .shougou-bg:not([src]) {
+  display: none;
+}
+
+.shougou-wrap.no-bg {
+  background: linear-gradient(90deg, #ff99d6, #ffe49e, #a5f3fc, #c4b5fd);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.shougou-text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-torus);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111;
+  white-space: nowrap;
+  letter-spacing: 0.1px;
+  transform-origin: center center;
+}
+
+/* ── 右上 P50 汇总卡片（与 circle 粉白玻璃风融合） ── */
+.p50-panel {
+  position: absolute;
+  left: 1116px;
+  top: 60px;
+  width: 268px;
+  height: 130px;
+  padding: 9px 12px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 2.5px solid rgba(249, 62, 172, 0.52);
+  box-shadow: 0 4px 14px rgba(173, 24, 114, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.p50-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.p50-badge {
+  font-family: var(--font-torus);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: #fff;
+  background: linear-gradient(90deg, #f93eac, #ff7bc8);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.p50-fallback-pill {
+  font-family: var(--font-siyuan);
+  font-size: 11px;
+  font-weight: 700;
+  color: #9a3412;
+  background: #ffedd5;
+  border: 1px solid #fb923c;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.p50-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p50-value {
+  font-family: var(--font-torus);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  color: #d81b8a;
+  letter-spacing: -0.5px;
+}
+
+.p50-stars {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  font-family: var(--font-torus);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #4a3545;
+}
+
+.p50-stars.many {
+  gap: 4px;
+  font-size: 13.5px;
+}
+
+.p50-star-chip {
+  flex: 1 1 0;
+  text-align: center;
+  background: rgba(249, 62, 172, 0.12);
+  border-radius: 8px;
+  padding: 4px 4px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.p50-star-chip.s5 {
+  background: rgba(245, 158, 11, 0.24);
+  color: #92400e;
+}
+
+.p50-star-chip.s4 {
+  background: rgba(249, 115, 22, 0.2);
+  color: #9a3412;
+}
+
+.p50-star-chip.s3 {
+  background: rgba(236, 72, 153, 0.18);
+  color: #9d174d;
+}
+
+/* ── 10 行 × 5 列连续卡片区（无 B35/B15 分隔） ── */
+.grid {
+  position: absolute;
+  left: 16px;
+  top: 226px;
+  width: 1368px;
+  display: grid;
+  grid-template-columns: repeat(5, 264px);
+  column-gap: 12px;
+  row-gap: 8px;
+  z-index: 2;
+}
+
+.score-card {
+  position: relative;
+  width: 264px;
+  height: 109px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.score-card.fallback-card {
+  background: #ffffff;
+  border: 2px solid var(--diff-bg, #9f51dc);
+}
+
+.score-card.fallback-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 75px;
+  background: var(--diff-bg, #9f51dc);
+}
+
+.score-card.diff-0 { --diff-bg: #6fd43d; --diff-text: #ffffff; --id-color: #81d955; }
+.score-card.diff-1 { --diff-bg: #f8b709; --diff-text: #ffffff; --id-color: #f5bd15; }
+.score-card.diff-2 { --diff-bg: #ff818d; --diff-text: #ffffff; --id-color: #ff818d; }
+.score-card.diff-3 { --diff-bg: #9f51dc; --diff-text: #ffffff; --id-color: #9f51dc; }
+.score-card.diff-4 { --diff-bg: #dbaaff; --diff-text: #8a00e2; --id-color: #8a00e2; }
+
+.card-bg {
+  position: absolute;
+  inset: 0;
+  width: 264px;
+  height: 109px;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.card-cover {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: #ece7f2;
+}
+
+.card-cover[src=""], .card-cover:not([src]) {
+  opacity: 0.4;
+}
+
+.card-rank-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 1px 5px;
+  border-bottom-right-radius: 5px;
+  background: rgba(17, 17, 27, 0.72);
+  color: #fff;
+  font-family: var(--font-torus);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.card-id {
+  position: absolute;
+  left: 2px;
+  top: 90px;
+  width: 48px;
+  height: 16px;
+  line-height: 16px;
+  text-align: center;
+  font-family: var(--font-torus);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--id-color);
+  white-space: nowrap;
+}
+
+.card-type {
+  position: absolute;
+  left: 51px;
+  top: 91px;
+  width: 37px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.card-type-fallback {
+  position: absolute;
+  left: 51px;
+  top: 91px;
+  width: 37px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+  border-radius: 4px;
+  font-family: var(--font-torus);
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #3b82f6;
+}
+
+.card-type-fallback.dx {
+  background: #f97316;
+}
+
+.card-title {
+  position: absolute;
+  left: 93px;
+  top: 4px;
+  width: 165px;
+  height: 20px;
+  line-height: 20px;
+  font-family: var(--font-siyuan);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--diff-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-ach {
+  position: absolute;
+  left: 93px;
+  top: 26px;
+  width: 166px;
+  height: 30px;
+  line-height: 30px;
+  font-family: var(--font-torus);
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--diff-text);
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.card-meta-row {
+  position: absolute;
+  left: 93px;
+  top: 56px;
+  width: 165px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-family: var(--font-torus);
+  color: var(--diff-text);
+  white-space: nowrap;
+}
+
+.card-prating {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.15px;
+}
+
+.card-dxscore {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  opacity: 0.96;
+}
+
+.card-rate {
+  position: absolute;
+  left: 92px;
+  top: 78px;
+  width: 63px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.card-rate-fallback {
+  position: absolute;
+  left: 92px;
+  top: 81px;
+  width: 58px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 4px;
+  background: #fde047;
+  color: #1f2937;
+  font-family: var(--font-torus);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.card-fc {
+  position: absolute;
+  left: 154px;
+  top: 77px;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.card-fs {
+  position: absolute;
+  left: 185px;
+  top: 77px;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.card-dxstar {
+  position: absolute;
+  left: 216px;
+  top: 80px;
+  width: 47px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.card-dxstar-fallback {
+  position: absolute;
+  left: 217px;
+  top: 82px;
+  width: 44px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #b45309;
+  font-family: var(--font-torus);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ── 底部署名（遵循 Yuri-YuzuChaN/maimaiDX 美术声明，居中醒目展示） ── */
+.footer {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 14px;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+  font-family: var(--font-siyuan);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--circle-pink);
+  white-space: nowrap;
+  z-index: 3;
+  -webkit-text-stroke: 5px #ffffff;
+  paint-order: stroke fill;
+}

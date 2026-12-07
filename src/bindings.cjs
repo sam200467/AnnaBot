@@ -148,6 +148,11 @@ function createBindings({ vault, lxns, oauth = null, now = Date.now, log = () =>
       // 全部成绩 Score[]（带分数），只有 OAuth 能读
       scores: () => (oauthOk ? viaUser((u) => u.scores(), null)
         : Promise.reject(new LxnsError("需要授权才能读全部分数", { code: isOAuth ? "oauth_expired" : "need_oauth" }))),
+      // 舞萌 DX 玩家资料与全曲成绩（带 dx_score；开发者接口 /scores 是 SimpleScore 不含 dx_score，所以必须走 OAuth）
+      maimaiPlayer: () => (oauthOk ? viaUser((u) => u.maimaiPlayer(), null)
+        : Promise.reject(new LxnsError("需要授权才能读舞萌玩家信息", { code: isOAuth ? "oauth_expired" : "need_oauth" }))),
+      maimaiScores: () => (oauthOk ? viaUser((u) => u.maimaiScores(), null)
+        : Promise.reject(new LxnsError("需要授权才能读舞萌全曲成绩", { code: isOAuth ? "oauth_expired" : "need_oauth" }))),
       // 全部成绩的简化版（评级、CLEAR、FC 标记，没有分数），任何绑定都能读
       simpleScores: () => lxns.dev.simpleScores(friendCode),
       trend: (version) => either((u) => u.trend(version), () => lxns.dev.trend(friendCode, version)),

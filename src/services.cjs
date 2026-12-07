@@ -12,7 +12,10 @@ const { createOAuth } = require("./lxns-oauth.cjs");
 const { openVault, loadMasterKey } = require("./vault.cjs");
 const { createBindings } = require("./bindings.cjs");
 const { createCatalog } = require("./catalog.cjs");
+const { createMaimaiCatalog } = require("./maimai-catalog.cjs");
+const { createDivingFishClient } = require("./diving-fish.cjs");
 const { createAssets } = require("./assets.cjs");
+const { createMaimaiAssets } = require("./maimai-assets.cjs");
 const { createRenderer } = require("./renderer.cjs");
 const { loadSongExtras } = require("./song-extras.cjs");
 const { loadSongTags } = require("./song-tags.cjs");
@@ -29,7 +32,19 @@ async function createServices(config, { log = () => {}, fetchImpl, needs = ["bin
     ...(fetchImpl ? { fetchImpl } : {}),
   });
   const catalog = createCatalog({ lxns, cacheDir: path.join(workDir, "cache"), refreshMs: config.catalogRefreshHours * 60 * 60 * 1000, log });
+  const maimaiCatalog = createMaimaiCatalog({ lxns, cacheDir: path.join(workDir, "cache"), refreshMs: config.catalogRefreshHours * 60 * 60 * 1000, log });
+  const divingFish = createDivingFishClient({
+    cacheDir: path.join(workDir, "cache"), refreshMs: config.catalogRefreshHours * 60 * 60 * 1000, log,
+    ...(fetchImpl ? { fetchImpl } : {}),
+  });
   const assets = createAssets({ cacheDir: path.join(workDir, "cache", "assets"), log, ...(fetchImpl ? { fetchImpl } : {}) });
+  const maimaiAssets = createMaimaiAssets({
+    resourcesDir: path.join(workDir, "maimai-resources"),
+    fallbackResourcesDir: path.join(config.root, "themes", "maip50", "assets"),
+    cacheDir: path.join(workDir, "cache", "maimai-assets"),
+    log,
+    ...(fetchImpl ? { fetchImpl } : {}),
+  });
   const renderer = createRenderer({ themesDir: path.join(config.root, "themes"), browserPath: config.browserPath, scale: config.renderScale, log });
   // 日服上线日期、原创曲的对应角色（随程序发布的一份表，见 song-extras.cjs）
   const songExtras = loadSongExtras();
@@ -39,7 +54,10 @@ async function createServices(config, { log = () => {}, fetchImpl, needs = ["bin
   const fitDiffs = loadFitDiffs();
   // 同步记录：每人一份基线 + 事件，放 data/history/（见 history.cjs）
   const historyStore = createHistoryStore({ dir: path.join(workDir, "history"), log });
-  const services = { lxns, oauth, catalog, assets, renderer, songExtras, songTags, fitDiffs, historyStore, vault: null, bindings: null, keySource: "" };
+  const services = {
+    lxns, oauth, catalog, maimaiCatalog, divingFish, assets, maimaiAssets, renderer,
+    songExtras, songTags, fitDiffs, historyStore, vault: null, bindings: null, keySource: "",
+  };
 
   if (needs.includes("bindings")) {
     const dir = vaultDir || workDir;

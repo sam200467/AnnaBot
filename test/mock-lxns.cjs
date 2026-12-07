@@ -27,6 +27,44 @@ function createMockLxns(options = {}) {
     requests: [],             // { method, path, auth }，auth: dev | bearer | user | none
     tokenGrants: [],          // 令牌接口收到的 grant_type
     assets: new Map([["jacket/407", PNG], ["jacket/3", PNG]]),
+    maimaiAssets: new Map([["jacket/30", PNG], ["jacket/834", PNG], ["icon/1", PNG], ["plate/1", PNG]]),
+    maimaiSongList: options.maimaiSongList || {
+      songs: [
+        {
+          id: 30, title: "ネコ日和。", artist: "Kai/能登有沙", genre: "maimai", bpm: 171, version: 10000,
+          difficulties: {
+            standard: [
+              { type: "standard", difficulty: 3, level: "12+", level_value: 12.6, notes: { total: 500, tap: 400, hold: 40, slide: 40, touch: 0, break: 20 } },
+            ],
+            dx: [
+              { type: "dx", difficulty: 3, level: "14+", level_value: 14.9, notes: { total: 1000, tap: 700, hold: 100, slide: 100, touch: 50, break: 50 } },
+            ],
+          },
+        },
+        {
+          id: 834, title: "PANDORA PARADOXXX", artist: "削除", genre: "maimai", bpm: 150, version: 19900,
+          difficulties: {
+            standard: [
+              { type: "standard", difficulty: 3, level: "14+", level_value: 14.6, notes: { total: 900, tap: 650, hold: 80, slide: 120, touch: 0, break: 50 } },
+              { type: "standard", difficulty: 4, level: "15", level_value: 15.0, notes: { total: 1200, tap: 850, hold: 120, slide: 150, touch: 0, break: 80 } },
+            ],
+            dx: [],
+          },
+        },
+        {
+          id: 100018, title: "[協]Love You", artist: "Q;indivi", genre: "宴会場", bpm: 135, version: 24000,
+          difficulties: {
+            standard: [],
+            dx: [],
+            utage: [
+              { type: "utage", difficulty: 0, level: "12?", level_value: 0, notes: { total: 348, tap: 268, hold: 44, slide: 30, touch: 0, break: 6 } },
+            ],
+          },
+        },
+      ],
+      genres: [{ id: 1, genre: "maimai" }],
+      versions: [{ id: 1, title: "maimai", version: 10000 }],
+    },
     songList: options.songList || {
       songs: [
         { id: 3, title: "B.B.K.K.B.K.K.", artist: "nora2r", genre: "其他游戏", bpm: 170, version: 10000,
@@ -164,6 +202,14 @@ function createMockLxns(options = {}) {
       res.writeHead(200, { "Content-Type": "image/png" });
       return res.end(body);
     }
+    const maiAsset = url.pathname.match(/^\/assets\/maimai\/(\w+)\/(\d+)\.png$/);
+    if (maiAsset) {
+      const body = state.maimaiAssets.get(maiAsset[1] + "/" + maiAsset[2]);
+      if (!body) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { "Content-Type": "image/png" });
+      return res.end(body);
+    }
+    if (url.pathname === "/api/v0/maimai/song/list") return json(res, 200, state.maimaiSongList);
     if (url.pathname === "/api/v0/chunithm/song/list") return json(res, 200, state.songList);
     if (url.pathname === "/api/v0/chunithm/alias/list") return json(res, 200, state.aliasList);
     // 热门谱面：公共接口，却跟开发者接口一样包一层 { success, data }（2026-10-22 实测）
@@ -195,6 +241,17 @@ function createMockLxns(options = {}) {
       if (!p) return fail(res, 404, "player not found");
       return playerRoutes(res, p, user[1] || "", url.searchParams, false);
     }
+    const maiUser = url.pathname.match(/^\/api\/v0\/user\/maimai\/player(\/.*)?$/);
+    if (maiUser) {
+      const bearer = auth.startsWith("Bearer ") ? state.access.get(auth.slice(7)) : null;
+      if (!bearer || bearer.expiresAt <= Date.now()) return fail(res, 401, "unauthorized");
+      const p = state.players.get(bearer.friendCode);
+      if (!p || !p.maimai) return fail(res, 404, "player not found");
+      const rest = maiUser[1] || "";
+      if (rest === "") return ok(res, p.maimai.player);
+      if (rest === "/scores") return ok(res, p.maimai.scores || []);
+      return fail(res, 404, "resource not found");
+    }
     return fail(res, 404, "resource not found");
   });
 
@@ -206,6 +263,7 @@ function createMockLxns(options = {}) {
     get site() { return "http://127.0.0.1:" + port; },
     get apiBase() { return "http://127.0.0.1:" + port + "/api/v0"; },
     get assetsBase() { return "http://127.0.0.1:" + port + "/assets/chunithm"; },
+    get maimaiAssetsBase() { return "http://127.0.0.1:" + port + "/assets/maimai"; },
     start() {
       return new Promise((resolve) => server.listen(0, "127.0.0.1", () => { port = server.address().port; resolve(port); }));
     },
@@ -217,7 +275,7 @@ function createMockLxns(options = {}) {
     // reviews：年度总结 { 年份: { data, needsAgree } }；recents：/recents 原样返回的 Score[]（不给就拿 scores 凑）；
     // heatmap：{ 日期: 条数 }
     addPlayer({ friendCode, name, rating = 17, privacy = {}, scores, bests, history = [], ranking = [], reviews = {}, recents, heatmap,
-      total_play_count, over_power, over_power_progress, rating_possession } = {}) {
+      total_play_count, over_power, over_power_progress, rating_possession, maimai = null } = {}) {
       const p = {
         friendCode: String(friendCode), name, rating,
         total_play_count, over_power, over_power_progress, rating_possession,
@@ -229,6 +287,7 @@ function createMockLxns(options = {}) {
         reviews,
         recents: recents || null,
         heatmap: heatmap || null,
+        maimai,
       };
       state.players.set(String(friendCode), p);
       return p;

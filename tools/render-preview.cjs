@@ -13,6 +13,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { loadConfig } = require("../src/config.cjs");
 const { createAssets } = require("../src/assets.cjs");
+const { createMaimaiAssets } = require("../src/maimai-assets.cjs");
 const { createRenderer } = require("../src/renderer.cjs");
 const { readExampleData, resolveAssetRefs } = require("./theme-data.cjs");
 
@@ -36,6 +37,15 @@ async function main() {
   const themesDir = path.join(config.root, "themes");
   const assets = createAssets({ cacheDir: path.join(config.workDir, "cache", "assets"), log: console.log });
   const data = await resolveAssetRefs(readExampleData(themesDir, theme, dataFile), (kind, id) => assets.fileUrl(kind, id));
+  if (theme === "maip50") {
+    const maiAssets = createMaimaiAssets({
+      resourcesDir: path.join(config.workDir, "maimai-resources"),
+      fallbackResourcesDir: path.join(themesDir, "maip50", "assets"),
+      cacheDir: path.join(config.workDir, "cache", "maimai-assets"),
+      log: console.log,
+    });
+    await maiAssets.attachAssets(data);
+  }
   const renderer = createRenderer({ themesDir, browserPath: config.browserPath, scale: config.renderScale, log: console.log });
   const jpeg = /\.jpe?g$/i.test(out || "");
   const image = await renderer.render(theme, data, { ...(scale ? { scale } : {}), ...(jpeg ? { format: "jpeg", quality: 76 } : {}) });

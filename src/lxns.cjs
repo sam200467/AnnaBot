@@ -137,12 +137,16 @@ function createLxnsClient(options = {}) {
       : auth?.userToken ? { "X-User-Token": auth.userToken } : null;
     if (!headers) throw new LxnsError("玩家接口缺少令牌", { code: "unauthorized" });
     const userGet = (path, query, options) => get("/user/chunithm/player" + path, { headers, query, ...options });
+    const maiUserGet = (path, query, options) => get("/user/maimai/player" + path, { headers, query, ...options });
     return {
       player: () => userGet(""),
       bests: () => userGet("/bests"),
       songBests: (songId) => userGet("/bests", { song_id: songId }),
       // 全部成绩 Score[]，带分数
       scores: () => userGet("/scores"),
+      // 舞萌 DX 玩家信息与全曲成绩（共用同一个落雪 OAuth 访问令牌；未同步过舞萌数据时会返回 404 player_not_found）
+      maimaiPlayer: () => maiUserGet(""),
+      maimaiScores: () => maiUserGet("/scores"),
       trend: (version) => userGet("/trend", { version }),
       // 同开发者接口的 scoreHistory；OAuth 的 read_player 权限包括历史成绩（落雪 OAuth 文档写的）
       scoreHistory: (songId, levelIndex) => userGet("/score/history", { song_id: songId, level_index: levelIndex }),
@@ -169,6 +173,8 @@ function createLxnsClient(options = {}) {
     songList: (query) => get("/chunithm/song/list", { query }),
     song: (songId) => get("/chunithm/song/" + songId),
     aliasList: () => get("/chunithm/alias/list"),
+    // 舞萌 DX 公共曲目列表（notes=true 带每张谱面的总物量与各判定物量，/maip50 算 DX 满分用）
+    maimaiSongList: (query) => get("/maimai/song/list", { query }),
     // type: trophy | character | plate | icon
     collectionList: (type) => get("/chunithm/" + type + "/list"),
     // 玩家在落雪网页上公开分享的年度总结（链接 …/year-in-review/{年}/share/{token} 里的 token），不用鉴权
