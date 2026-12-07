@@ -35,7 +35,9 @@ function createAnnaBot(config, deps = {}) {
   const allowPrivate = config.allowPrivateChat !== false;
   const services = {
     lxns: deps.lxns, oauth: deps.oauth, bindings: deps.bindings,
-    catalog: deps.catalog, assets: deps.assets, renderer: deps.renderer, songExtras: deps.songExtras,
+    catalog: deps.catalog, maimaiCatalog: deps.maimaiCatalog,
+    assets: deps.assets, maimaiAssets: deps.maimaiAssets,
+    renderer: deps.renderer, songExtras: deps.songExtras,
     songTags: deps.songTags, fitDiffs: deps.fitDiffs, historyStore: deps.historyStore,
   };
   const startedAt = now();

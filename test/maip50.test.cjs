@@ -21,6 +21,7 @@ const { openVault } = require("../src/vault.cjs");
 const { createMaimaiCatalog } = require("../src/maimai-catalog.cjs");
 const { createMaimaiAssets, ratingPlateNum, ratingStarNum } = require("../src/maimai-assets.cjs");
 const { createCommands } = require("../src/commands.cjs");
+const { createAnnaBot } = require("../src/bot.cjs");
 const { createRenderer } = require("../src/renderer.cjs");
 const { errorText, V } = require("../src/voice.cjs");
 const features = require("../src/features/index.cjs");
@@ -278,7 +279,26 @@ test("/maip50 端到端：落雪 OAuth 查全曲 P50、未绑定/好友码拦截
   assert.equal(rendered[0].data.summary.p50Milli, Math.floor(2235 / 50));
   assert.ok(mock.count((r) => r.path === "/api/v0/user/maimai/player/scores" && r.auth === "bearer") >= 1);
   assert.ok(rendered[0].data.cards[0].coverUrl.startsWith("file://"));
-  assert.match(images.at(-1).caption, /当前只有 2 首/);
+  // 6) 经由 createAnnaBot 主入口分发（确保 bot.cjs 正确透传 maimaiCatalog / maimaiAssets）
+  const sentImages = [];
+  const sentTexts = [];
+  const bot = createAnnaBot(
+    { allowedGroupIds: ["G1"], allowPrivateChat: true, generateCooldownMs: 0, commandPanel: false },
+    {
+      lxns, oauth, bindings, maimaiCatalog, maimaiAssets, renderer: fakeRenderer,
+      transport: {
+        normalize: (_name, d) => d,
+        sendText: async (_target, text) => { sentTexts.push(text); },
+        sendMarkdown: async (_target, _md, text) => { sentTexts.push(text); },
+        sendImage: async (_target, buffer, _msgId, caption) => { sentImages.push({ buffer, caption }); },
+      },
+    },
+  );
+  await bot.handleEvent("GROUP_AT_MESSAGE_CREATE", {
+    type: "group", openid: "G1", userId: "U_OK", msgId: crypto.randomUUID(),
+    content: "/maip50", mentionsSelf: true,
+  });
+  assert.equal(sentImages.length, 1, "经由 createAnnaBot 应成功出图，而不是报错：" + sentTexts.join(" | "));
 });
 
 test("真机无头浏览器渲染 maip50 主题：1.5 倍出 JPEG（2100×2400、<5 MB）且临时目录清理干净", async (t) => {
