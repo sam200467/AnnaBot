@@ -5,7 +5,6 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
-const http = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
 
@@ -14,8 +13,6 @@ const {
   calcPRatingMilli,
   formatMilli,
   computeP50,
-  buildLxnsP50Data,
-  buildDivingFishP50Data,
 } = require("../src/maimai-p50.cjs");
 const { createLxnsClient, LxnsError } = require("../src/lxns.cjs");
 const { createOAuth } = require("../src/lxns-oauth.cjs");
@@ -23,13 +20,12 @@ const { createBindings } = require("../src/bindings.cjs");
 const { openVault } = require("../src/vault.cjs");
 const { createMaimaiCatalog } = require("../src/maimai-catalog.cjs");
 const { createMaimaiAssets, ratingPlateNum, ratingStarNum } = require("../src/maimai-assets.cjs");
-const { createDivingFishClient } = require("../src/diving-fish.cjs");
 const { createCommands } = require("../src/commands.cjs");
 const { createRenderer } = require("../src/renderer.cjs");
 const { errorText, V } = require("../src/voice.cjs");
 const features = require("../src/features/index.cjs");
 const maip50Feature = require("../src/features/maip50.cjs");
-const { createMockLxns, PNG } = require("./mock-lxns.cjs");
+const { createMockLxns } = require("./mock-lxns.cjs");
 
 const ROOT = path.resolve(__dirname, "..");
 
@@ -187,61 +183,18 @@ test("voice.errorText：落雪舞萌 player_not_found 返回舞萌专属文案",
   assert.match(errorText(chuErr), /中二数据/);
 });
 
-test("/maip50 端到端：落雪 OAuth 查全曲 P50、未绑定/好友码拦截、无舞萌数据提示、水鱼免绑定兜底标注 B50 曲池", async (t) => {
+test("/maip50 端到端：落雪 OAuth 查全曲 P50、未绑定/好友码拦截、带多余参数提示用法、无舞萌数据提示", async (t) => {
   const mock = createMockLxns();
   await mock.start();
   t.after(() => mock.stop());
 
-  // 假水鱼服务器
-  const dfServer = http.createServer((req, res) => {
-    if (req.url === "/music_data") {
-      res.writeHead(200, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify([
-        { id: "834", title: "PANDORA PARADOXXX", type: "SD", ds: [7, 10, 13.7, 14.6, 15.0], level: ["7", "10", "13+", "14+", "15"],
-          charts: [{ notes: [1, 0, 0, 0] }, { notes: [1, 0, 0, 0] }, { notes: [1, 0, 0, 0] }, { notes: [650, 80, 120, 50] }, { notes: [850, 120, 150, 80] }] },
-      ]));
-    }
-    if (req.url === "/query/player" && req.method === "POST") {
-      let body = "";
-      req.on("data", (c) => { body += c; });
-      req.on("end", () => {
-        const parsed = JSON.parse(body || "{}");
-        if (parsed.username === "missing") {
-          res.writeHead(400, { "Content-Type": "application/json" });
-          return res.end(JSON.stringify({ message: "no such user" }));
-        }
-        if (parsed.username === "private") {
-          res.writeHead(403, { "Content-Type": "application/json" });
-          return res.end(JSON.stringify({ status: "error", msg: "user has set privacy" }));
-        }
-        res.writeHead(200, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify({
-          nickname: "水鱼测试号",
-          rating: 15200,
-          additional_rating: 14,
-          plate: "真将",
-          charts: {
-            sd: [{ song_id: 834, title: "PANDORA PARADOXXX", type: "SD", level_index: 4, level: "15", ds: 15.0, achievements: 100.65, dxScore: 3492, fc: "ap", fs: "fsd", rate: "sssp" }],
-            dx: [],
-          },
-        }));
-      });
-      return;
-    }
-    res.writeHead(404);
-    res.end();
-  });
-  await new Promise((r) => dfServer.listen(0, "127.0.0.1", r));
-  t.after(() => new Promise((r) => dfServer.close(r)));
-  const dfBase = "http://127.0.0.1:" + dfServer.address().port;
-
   // 准备落雪玩家：
-  // 10100001：中二+舞萌都有数据
+  // 10100001：中二+舞萌都有数据（course_rank=20 对应原生真九段 UI_DNM_DaniPlate_20.png）
   mock.addPlayer({
     friendCode: "10100001",
     name: "测试玩家",
     maimai: {
-      player: { name: "MAI_TEST", rating: 15800, friend_code: 10100001, course_rank: 15, class_rank: 12, star: 200, icon: { id: 1, name: "i" }, name_plate: { id: 1, name: "p" }, trophy: null },
+      player: { name: "MAI_TEST", rating: 15800, friend_code: 10100001, course_rank: 20, class_rank: 12, star: 200, icon: { id: 1, name: "i" }, name_plate: { id: 1, name: "p" }, trophy: null },
       scores: [
         { id: 30, song_name: "ネコ日和。", level: "14+", level_index: 3, type: "dx", achievements: 100.8123, dx_score: 2910, dx_star: 5, fc: "app", fs: "fsdp", rate: "sssp" },
         { id: 834, song_name: "PANDORA PARADOXXX", level: "15", level_index: 4, type: "standard", achievements: 100.6, dx_score: 3492, dx_star: 5, fc: "ap", fs: "fsd", rate: "sssp" },
@@ -259,9 +212,7 @@ test("/maip50 端到端：落雪 OAuth 查全曲 P50、未绑定/好友码拦截
   const bindings = createBindings({ vault, lxns, oauth });
   const maimaiCatalog = createMaimaiCatalog({ lxns, cacheDir: path.join(dir, "cache") });
   const maimaiAssets = createMaimaiAssets({ resourcesDir: path.join(dir, "no-res"), cacheDir: path.join(dir, "mai-assets"), baseUrl: mock.maimaiAssetsBase });
-  const divingFish = createDivingFishClient({ baseUrl: dfBase, cacheDir: path.join(dir, "cache") });
 
-  // 假渲染器：只校验收到的 theme 名和数据结构，快速返回假 JPEG buffer
   const rendered = [];
   const fakeRenderer = {
     async render(theme, data) {
@@ -274,7 +225,7 @@ test("/maip50 端到端：落雪 OAuth 查全曲 P50、未绑定/好友码拦截
   const images = [];
   const commands = createCommands({
     features,
-    services: { lxns, oauth, bindings, maimaiCatalog, maimaiAssets, divingFish, renderer: fakeRenderer },
+    services: { lxns, oauth, bindings, maimaiCatalog, maimaiAssets, renderer: fakeRenderer },
     config: { generateCooldownMs: 0 },
     send: {
       text: async (_ev, text) => { replies.push(text); },
@@ -304,15 +255,19 @@ test("/maip50 端到端：落雪 OAuth 查全曲 P50、未绑定/好友码拦截
   await exec("U_CHU_ONLY", "/maip50");
   assert.equal(replies.at(-1), V.maip50PlayerNotFound);
 
-  // 4) OAuth 绑定，有舞萌数据 -> 成功查全曲并出图
+  // 4) OAuth 绑定，带多余参数 -> 提示用法
   const auth1 = bindings.startOAuth("U_OK");
   const code1 = mock.approve("10100001", new URL(auth1.url).searchParams.get("code_challenge"));
   await bindings.finishOAuth("U_OK", code1);
+  await exec("U_OK", "/maip50 someone");
+  assert.equal(replies.at(-1), V.maip50Usage);
+
+  // 5) OAuth 绑定，有舞萌数据 -> 成功查全曲并出图
   await exec("U_OK", "/maip50");
   assert.equal(rendered.length, 1);
   assert.equal(rendered[0].theme, "maip50");
   assert.equal(rendered[0].data.source, "LXNS");
-  assert.equal(rendered[0].data.b50OnlyFallback, false);
+  assert.equal(rendered[0].data.player.courseRank, 20);
   assert.equal(rendered[0].data.cards.length, 2);
   // 834 Re:Master 15.0 5★ = 1.125 排第 1；30 DX Master 14.9 5★ = 1.110 排第 2
   assert.equal(rendered[0].data.cards[0].songId, 834);
@@ -321,27 +276,9 @@ test("/maip50 端到端：落雪 OAuth 查全曲 P50、未绑定/好友码拦截
   assert.equal(rendered[0].data.cards[1].pRatingText, "1.110");
   assert.equal(rendered[0].data.summary.sumMilli, 2235);
   assert.equal(rendered[0].data.summary.p50Milli, Math.floor(2235 / 50));
-  // 确认确实走了 /user/maimai/player/scores，且从落雪缓存到了曲绘/头像/姓名框
   assert.ok(mock.count((r) => r.path === "/api/v0/user/maimai/player/scores" && r.auth === "bearer") >= 1);
   assert.ok(rendered[0].data.cards[0].coverUrl.startsWith("file://"));
-
-  // 5) 水鱼免绑定兜底：用户不存在、隐私保护、正常出图并标注「仅基于 B50 曲池」
-  await exec("U_UNBOUND", "/maip50 missing");
-  assert.match(replies.at(-1), /找不到用户「missing」/);
-
-  await exec("U_UNBOUND", "/maip50 private");
-  assert.match(replies.at(-1), /隐私保护/);
-
-  await exec("U_UNBOUND", "/maip50 dfplayer");
-  assert.equal(rendered.length, 2);
-  assert.equal(rendered[1].data.source, "Diving-Fish");
-  assert.equal(rendered[1].data.b50OnlyFallback, true);
-  assert.equal(rendered[1].data.fallbackNotice, "仅基于 B50 曲池");
-  assert.equal(rendered[1].data.cards[0].pRatingText, "1.125");
-  // 水鱼 additional_rating=14（真四段）归一化到游戏原生 15；落雪 course_rank=15 原样保持 15
-  assert.equal(rendered[0].data.player.courseRank, 15);
-  assert.equal(rendered[1].data.player.courseRank, 15);
-  assert.match(images.at(-1).caption, /仅基于 B50 曲池/);
+  assert.match(images.at(-1).caption, /当前只有 2 首/);
 });
 
 test("真机无头浏览器渲染 maip50 主题：1.5 倍出 JPEG（2100×2400、<5 MB）且临时目录清理干净", async (t) => {

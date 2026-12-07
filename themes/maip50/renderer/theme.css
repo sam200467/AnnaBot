@@ -326,18 +326,6 @@ html, body {
   border-radius: 999px;
 }
 
-.p50-fallback-pill {
-  font-family: var(--font-siyuan);
-  font-size: 11px;
-  font-weight: 700;
-  color: #9a3412;
-  background: #ffedd5;
-  border: 1px solid #fb923c;
-  padding: 1px 7px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
 .p50-main {
   display: flex;
   align-items: center;

@@ -6,7 +6,6 @@
 
 const { LxnsError } = require("./lxns.cjs");
 const { OAuthError } = require("./lxns-oauth.cjs");
-const { DivingFishError } = require("./diving-fish.cjs");
 
 // 截到两位小数，容差的道理见 themes/shared/theme-kit.js 的 format.rating
 const formatRating = (value) => (Math.floor((Number(value) || 0) * 100 + 1e-8) / 100).toFixed(2);
@@ -196,17 +195,11 @@ const V = {
   overPowerUsage: "直接发「/OP进度」就行，后面不用加东西。要授权；按全部曲目都已解锁计算，可能跟游戏里的数值有出入。",
 
   // ── /maip50（舞萌 DX P50 白金分表）──
+  maip50Usage: "直接发「/maip50」就行，后面不用加东西。按你在落雪同步的舞萌 DX 全曲成绩计算白金分 P50，需要「/授权」。",
   maip50PlayerNotFound: "落雪上找不到你的舞萌 DX 玩家数据……先去落雪同步一次舞萌成绩，再来查「/maip50」吧。",
   maip50Empty: "落雪里还没有你的舞萌 DX 成绩。先同步成绩再来查「/maip50」吧。",
   maip50NoStars: "还没有拿到 DX 1★（85%）及以上的舞萌谱面，暂时排不出 P50。",
-  maip50Few: (count, isFallback) => {
-    const parts = [];
-    if (isFallback) parts.push("免绑定查水鱼仅基于 B50 曲池（公开接口只返回 B50）；想按全曲池排完整 P50，请用落雪「/授权」后直接发「/maip50」。");
-    if (count < 50) parts.push("当前只有 " + count + " 首 1★ 以上谱面，总 P50 仍按 50 首平均计算。");
-    return parts.join("\n");
-  },
-  maip50DfNotFound: (name) => "水鱼查分器上找不到用户「" + name + "」，检查一下用户名吧。",
-  maip50DfPrivate: (name) => "水鱼用户「" + name + "」开启了隐私保护，查不到公开 B50。",
+  maip50Few: (count) => (count < 50 ? "当前只有 " + count + " 首 1★ 以上谱面，总 P50 仍按 50 首平均计算。" : ""),
 
   // ── /信息 ──
   info: (player, api) => [
@@ -228,12 +221,6 @@ function errorText(error) {
     if (error.code === "disabled") return V.authorizeDisabled;
     if (error.code === "invalid_client") return "机器人这边的落雪 OAuth 应用配置有问题，请联系管理员。";
     return "落雪那边暂时连不上……等一会儿再试吧。";
-  }
-  if (error instanceof DivingFishError) {
-    if (error.code === "player_not_found") return "水鱼查分器上找不到这个玩家，检查一下用户名吧。";
-    if (error.code === "privacy_scores") return "对方在水鱼查分器开了隐私保护，查不到公开成绩。";
-    if (error.code === "rate_limited") return "水鱼查分器那边说问得太勤了……等一会儿再来吧。";
-    return "水鱼查分器那边暂时连不上……等一会儿再试吧。";
   }
   if (!(error instanceof LxnsError)) return null;
   switch (error.code) {

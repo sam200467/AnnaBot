@@ -216,8 +216,6 @@ function buildLxnsP50Data({ player, scores, maimaiCatalog, generatedAt = new Dat
   return {
     source: "LXNS",
     sourceLabel: "LXNS",
-    b50OnlyFallback: false,
-    fallbackNotice: "",
     generatedAt: generatedAt instanceof Date ? generatedAt.toISOString() : String(generatedAt),
     player: {
       name: String(player?.name || ""),
@@ -243,72 +241,6 @@ function buildLxnsP50Data({ player, scores, maimaiCatalog, generatedAt = new Dat
   };
 }
 
-// 从水鱼公开 /query/player (b50=true) + 水鱼 music_data 构建 P50 数据（免绑定兜底）
-function buildDivingFishP50Data({ player, divingFish, generatedAt = new Date() }) {
-  const rawCharts = [
-    ...(Array.isArray(player?.charts?.sd) ? player.charts.sd : []),
-    ...(Array.isArray(player?.charts?.dx) ? player.charts.dx : []),
-  ];
-  const entries = [];
-  for (const item of rawCharts) {
-    const chartInfo = divingFish.getChart(item.song_id, item.level_index);
-    if (!chartInfo || chartInfo.maxDxScore <= 0) continue;
-    const ds = Number(item.ds) || chartInfo.ds;
-    if (!Number.isFinite(ds) || ds <= 0) continue;
-    entries.push({
-      songId: Number(item.song_id),
-      coverId: Number(item.song_id) % 10000,
-      songName: item.title || chartInfo.song?.title || "",
-      type: normalizeChartType(item.type) || chartInfo.type,
-      levelIndex: Number(item.level_index),
-      level: item.level || chartInfo.level,
-      ds,
-      achievements: Number(item.achievements) || 0,
-      rate: item.rate,
-      fc: item.fc,
-      fs: item.fs,
-      dxScore: Number(item.dxScore) || 0,
-      maxDxScore: chartInfo.maxDxScore,
-    });
-  }
-
-  const result = computeP50(entries);
-  return {
-    source: "Diving-Fish",
-    sourceLabel: "Diving-Fish",
-    b50OnlyFallback: true,
-    fallbackNotice: "仅基于 B50 曲池",
-    generatedAt: generatedAt instanceof Date ? generatedAt.toISOString() : String(generatedAt),
-    player: {
-      name: String(player?.nickname || player?.username || ""),
-      rating: Math.max(0, Math.floor(Number(player?.rating) || 0)),
-      // 水鱼 additional_rating 跳过了 11（普通皆传）：11=真初段…19=真九段…22=里皆传；
-      // 落雪 course_rank 和游戏原生素材 UI_DNM_DaniPlate_00..23 一致（12=真初段…20=真九段…23=里皆传），
-      // 这里统一归一化到原生 0..23。
-      courseRank: (() => {
-        const raw = Math.max(0, Math.floor(Number(player?.additional_rating) || 0));
-        return raw <= 10 ? raw : raw + 1;
-      })(),
-      classRank: 0,
-      star: 0,
-      icon: null,
-      namePlate: player?.plate ? String(player.plate) : null,
-      trophy: null,
-    },
-    summary: {
-      p50Milli: result.p50Milli,
-      p50Text: result.p50Text,
-      sumMilli: result.sumMilli,
-      sumText: result.sumText,
-      count: result.items.length,
-      starChartCount: result.starChartCount,
-      totalValidCharts: result.totalValidCharts,
-      starCounts: result.starCounts,
-    },
-    cards: result.items,
-  };
-}
-
 module.exports = {
   MAX_CARDS,
   calcDxStar,
@@ -317,7 +249,6 @@ module.exports = {
   compareP50Items,
   computeP50,
   buildLxnsP50Data,
-  buildDivingFishP50Data,
   normalizeRate,
   normalizeFc,
   normalizeFs,
