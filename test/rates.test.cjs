@@ -130,28 +130,47 @@ test("定数到等级的归档规则：14 是 14.0~14.4，14+ 是 14.5~14.9，6 
   assert.equal(levelRangeText("6"), "");
 });
 
-test("parseQuery：认指令词默认指标、小数定数、整数与 + 等级、顺序/逆序和词序任意", () => {
+test("parseQuery：正序=从高到低(desc)、逆序=从低到高(asc)，未写排序为 null；sss/SSS/SSS+/鸟/鸟+/AJ/aj 全识别", () => {
+  // 不写正序/逆序时 order 为 null（由 run 直接报错提示）
   assert.deepEqual(parseQuery("鸟率", "14.1"), {
-    filter: { kind: "constant", value: 14.1, const10: 141 }, metric: "sss", order: "asc", unknown: [],
+    filter: { kind: "constant", value: 14.1, const10: 141 }, metric: "sss", order: null, unknown: [],
+  });
+  // 正序 / 顺序 -> desc（从高到低前 20）；逆序 / 倒序 -> asc（从低到高倒数 20）
+  assert.deepEqual(parseQuery("达成率", "15.1 sss 顺序"), {
+    filter: { kind: "constant", value: 15.1, const10: 151 }, metric: "sss", order: "desc", unknown: [],
+  });
+  assert.deepEqual(parseQuery("达成率", "15.1 SSS 正序"), {
+    filter: { kind: "constant", value: 15.1, const10: 151 }, metric: "sss", order: "desc", unknown: [],
   });
   assert.deepEqual(parseQuery("鸟率", "14.1 逆序"), {
-    filter: { kind: "constant", value: 14.1, const10: 141 }, metric: "sss", order: "desc", unknown: [],
+    filter: { kind: "constant", value: 14.1, const10: 141 }, metric: "sss", order: "asc", unknown: [],
   });
-  assert.deepEqual(parseQuery("鸟加率", "14"), {
-    filter: { kind: "level", value: "14" }, metric: "sssp", order: "asc", unknown: [],
+  assert.deepEqual(parseQuery("鸟率", "14.1 倒序"), {
+    filter: { kind: "constant", value: 14.1, const10: 141 }, metric: "sss", order: "asc", unknown: [],
+  });
+  // 全部指标词大小写及无空格连写：sss、sss+、SSS、SSS+、鸟、鸟+、AJ、aj
+  for (const [token, expected] of [
+    ["sss", "sss"], ["SSS", "sss"], ["鸟", "sss"],
+    ["sss+", "sssp"], ["SSS+", "sssp"], ["鸟+", "sssp"], ["鸟加", "sssp"],
+    ["AJ", "aj"], ["aj", "aj"],
+  ]) {
+    assert.equal(parseQuery("达成率", `15.1 ${token} 正序`).metric, expected, token);
+    assert.equal(parseQuery("达成率", `14+${token}逆序`).metric, expected, "连写 " + token);
+    assert.equal(parseQuery("达成率", `14+${token}逆序`).filter.value, "14+", "连写等级 " + token);
+    assert.equal(parseQuery("达成率", `14+${token}逆序`).order, "asc", "连写逆序 " + token);
+  }
+  assert.deepEqual(parseQuery("鸟加率", "14 正序"), {
+    filter: { kind: "level", value: "14" }, metric: "sssp", order: "desc", unknown: [],
   });
   assert.deepEqual(parseQuery("aj率", "最高 14+"), {
     filter: { kind: "level", value: "14+" }, metric: "aj", order: "desc", unknown: [],
   });
-  assert.deepEqual(parseQuery("达成率", "14.0 鸟+ 降序"), {
-    filter: { kind: "constant", value: 14.0, const10: 140 }, metric: "sssp", order: "desc", unknown: [],
-  });
-  assert.deepEqual(parseQuery("达成率", "定数14 aj 顺序"), {
+  assert.deepEqual(parseQuery("达成率", "定数14 AJ 逆序"), {
     filter: { kind: "constant", value: 14.0, const10: 140 }, metric: "aj", order: "asc", unknown: [],
   });
   assert.equal(parseQuery("鸟率", "").filter, null);
-  assert.deepEqual(parseQuery("鸟率", "14.1 瞎写").unknown, ["瞎写"]);
-  assert.deepEqual(parseQuery("鸟率", "14.1 14.2").unknown, ["14.2"]);
+  assert.deepEqual(parseQuery("鸟率", "14.1 正序 瞎写").unknown, ["瞎写"]);
+  assert.deepEqual(parseQuery("鸟率", "14.1 14.2 正序").unknown, ["14.2"]);
 });
 
 test("createChartStats：拉取并落盘缓存、缓存未过期不重拉、过期重拉失败退回旧缓存；排行与单谱排名口径正确", async (t) => {
@@ -272,8 +291,8 @@ test("端到端：/鸟率、/鸟加率、/aj率、/达成率 水之精灵主题�
     return qq.state.sent.at(-1).body;
   };
 
-  // 小数定数默认最低排行出图
-  const msg1 = await ask("/鸟率 14.0");
+  // 逆序（从低到高倒数 20）出图
+  const msg1 = await ask("/鸟率 14.0 逆序");
   assert.equal(msg1.msg_type, 7);
   const r1 = renders.at(-1);
   assert.equal(r1.theme, "rates");
@@ -287,8 +306,8 @@ test("端到端：/鸟率、/鸟加率、/aj率、/达成率 水之精灵主题�
   assert.equal(r1.data.columns[0].rows[0].artist, "光田 康典");
   assert.match(r1.data.columns[0].rows[0].jacket, /^file:\/\/.*jacket[\\/]101\.png$/);
 
-  // 逆序（最高排行）+ Lv.14 带定数区间说明
-  const msg2 = await ask("/aj率 14 逆序");
+  // 正序 / 顺序（从高到低前 20）+ Lv.14 带定数区间说明
+  const msg2 = await ask("/达成率 14 AJ 正序");
   assert.equal(msg2.msg_type, 7);
   const r2 = renders.at(-1);
   assert.equal(r2.data.heading, "Lv.14 AJ率最高排行");
@@ -296,8 +315,8 @@ test("端到端：/鸟率、/鸟加率、/aj率、/达成率 水之精灵主题�
   assert.equal(r2.data.columns[0].rows[0].title, "Ult141");
   assert.equal(r2.data.columns[0].rows[0].diffShort, "ULT");
 
-  // 鸟+率（只有 1 首时标「第 1 名」）
-  const msg3 = await ask("/鸟加率 14+ 最高");
+  // 鸟+率（SSS+ 大写 + 顺序 = 最高排行）
+  const msg3 = await ask("/达成率 14+ SSS+ 顺序");
   assert.equal(msg3.msg_type, 7);
   const r3 = renders.at(-1);
   assert.equal(r3.data.heading, "Lv.14+ 鸟+率最高排行");
@@ -316,11 +335,13 @@ test("端到端：/鸟率、/鸟加率、/aj率、/达成率 水之精灵主题�
   assert.match(formatted, /（TOP 20，共 25 谱）/);
   assert.match(formatted, /20\. Song20 \[MAS\] - 20\.000%/);
 
-  // 缺参数、看不懂、无结果：直接回文本，不出图
+  // 缺参数、未指明正逆序、看不懂、无结果：直接回文本报错，不出图
   const countBeforeErrors = renders.length;
-  assert.match((await ask("/达成率")).content, /用法：\/鸟率 14\.1/);
-  assert.match((await ask("/鸟率 14.1 乱写")).content, /我看不懂/);
-  assert.match((await ask("/鸟率 15.9")).content, /没有「定数15\.9」/);
+  assert.match((await ask("/达成率")).content, /用法：\/鸟率 14\.1 正序/);
+  assert.match((await ask("/鸟率 14.1")).content, /还没告诉我排正序还是逆序/);
+  assert.match((await ask("/达成率 15.1 SSS")).content, /还没告诉我排正序还是逆序/);
+  assert.match((await ask("/鸟率 14.1 正序 乱写")).content, /我看不懂/);
+  assert.match((await ask("/鸟率 15.9 正序")).content, /没有「定数15\.9」/);
   assert.equal(renders.length, countBeforeErrors);
 });
 

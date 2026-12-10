@@ -2,13 +2,12 @@
 // /达成率（别名 /鸟率、/鸟加率、/aj率）：查日服某定数或等级的鸟率（≥SSS）、鸟+率（≥SSS+）、AJ率（≥AJ）排行榜。
 // 主题是 themes/rates/（水之精灵，艾瓦佐夫斯基《黑海》+ 大都会 1975.1.2297 蓝玻璃水波纹箱式框）。
 //
-//   /鸟率 14.1               定数 14.1 鸟率最低 TOP 20（默认顺序：从低到高）
-//   /鸟率 14.1 逆序          定数 14.1 鸟率最高 TOP 20（逆序：从高到低）
-//   /鸟率 14                 Lv.14（14.0~14.4）鸟率最低 TOP 20
-//   /鸟率 14+ 最高           Lv.14+（14.5~14.9）鸟率最高 TOP 20
-//   /鸟加率 14.5             定数 14.5 鸟+率最低 TOP 20（也认 /鸟+率）
-//   /aj率 14+ 逆序           Lv.14+ AJ率最高 TOP 20
-//   /达成率 14.1 aj 逆序     统一入口也能在参数里写指标和排序方向，词序随意
+//   /鸟率 14.1 正序          定数 14.1 鸟率最高 TOP 20（正序/顺序：从高到低）
+//   /鸟率 14.1 逆序          定数 14.1 鸟率最低 TOP 20（逆序/倒序：从低到高，倒数 20）
+//   /鸟率 14 逆序            Lv.14（14.0~14.4）鸟率最低 TOP 20
+//   /鸟加率 14.5 正序        定数 14.5 鸟+率最高 TOP 20（也认 /鸟+率）
+//   /aj率 14+ 正序           Lv.14+ AJ率最高 TOP 20
+//   /达成率 15.1 SSS+ 逆序   统一入口可在参数里写 sss/SSS/鸟、sss+/SSS+/鸟+、aj/AJ，词序随意；必须写明正序或逆序
 //
 // 数据来自 ChuniSupport 静态缓存（src/chart-stats.cjs），纳入日服全曲、全难度（含红黄绿）、按日服定数归档。
 // 不绑定落雪也能直接出图（binding: "none"），曲绘和曲师按 officialId 对齐落雪曲库。
@@ -30,10 +29,10 @@ const METRIC_TOKENS = new Map([
   ...["aj", "aj率", "alljustice"].map((w) => [w, "aj"]),
 ]);
 
-// 默认和「顺序」是按达成率从低到高（最低排行榜，看最难鸟/最难 AJ 的谱面）；「逆序」是从高到低（最高排行榜）
+// 必须显式指明排序方向：「正序 / 顺序」按排行榜从高到低取前 20；「逆序 / 倒序」按从低到高取末端（倒数）20
 const ORDER_TOKENS = new Map([
-  ...["顺序", "順序", "正序", "升序", "低", "最低", "从低到高", "由低到高", "难", "最难", "asc"].map((w) => [w, "asc"]),
-  ...["逆序", "倒序", "降序", "高", "最高", "从高到低", "由高到低", "简单", "最简单", "水", "desc"].map((w) => [w, "desc"]),
+  ...["正序", "顺序", "順序", "降序", "高", "最高", "从高到低", "由高到低", "简单", "最简单", "水", "desc"].map((w) => [w, "desc"]),
+  ...["逆序", "倒序", "倒数", "倒數", "末端", "升序", "低", "最低", "从低到高", "由低到高", "难", "最难", "asc"].map((w) => [w, "asc"]),
 ]);
 
 const DIFF_LABELS = [
@@ -43,13 +42,19 @@ const DIFF_LABELS = [
 function parseQuery(word, args) {
   const wordKey = String(word || "").normalize("NFKC").trim().toLowerCase();
   let metric = WORD_METRICS.get(wordKey) || "sss";
-  let order = "asc";
+  let order = null;
   let filter = null;
   const unknown = [];
 
   let text = String(args || "").normalize("NFKC").trim().toLowerCase();
-  text = text.replace(/(定数)/g, " $1 ");
-  const tokens = text.split(/\s+/).filter(Boolean);
+  text = text.replace(/(定数|正序|顺序|順序|逆序|倒序|倒数|倒數|末端|升序|降序|从高到低|由高到低|从低到高|由低到高|最简单|最高|最低|最难)/g, " $1 ");
+  const rawTokens = text.split(/\s+/).filter(Boolean);
+  const tokens = [];
+  for (const tok of rawTokens) {
+    const glued = tok.match(/^(\d{1,2}\.\d|\d{1,2}\+?)(sss\+率?|sssp率?|sss率?|aj率?|alljustice|鸟\+率?|鳥\+率?|鸟加率?|鳥加率?|鸟率?|鳥率?)$/);
+    if (glued) tokens.push(glued[1], glued[2]);
+    else tokens.push(tok);
+  }
 
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i];
@@ -221,8 +226,8 @@ async function attachAssets(data, assets) {
 module.exports = Object.assign({
   name: "rates",
   words: ["达成率", "鸟率", "鳥率", "鸟加率", "鳥加率", "鸟+率", "鳥+率", "sss率", "sss+率", "sssp率", "aj率"],
-  usage: "/达成率 14.1 [顺序/逆序]（另有 /鸟率、/鸟加率、/aj率）",
-  summary: "查某定数或等级的日服鸟率、鸟+率、AJ率排行（正/逆序各前 20）。",
+  usage: "/达成率 14.1 正序/逆序（另有 /鸟率、/鸟+率、/aj率）",
+  summary: "查某定数或等级的日服鸟率、鸟+率、AJ率排行（须写明正序或逆序，各取 20 首）。",
   panel: "查定数或等级的鸟率/AJ率排行",
   group: "查询",
   binding: "none",
@@ -231,6 +236,7 @@ module.exports = Object.assign({
     const { filter, metric, order, unknown } = parseQuery(ctx.word, ctx.args);
     if (unknown.length) return ctx.reply(ctx.voice.ratesUnknown(unknown));
     if (!filter) return ctx.reply(ctx.voice.ratesUsage);
+    if (!order) return ctx.reply(ctx.voice.ratesNeedOrder);
 
     const chartStats = ctx.services.chartStats;
     if (!chartStats) return ctx.reply(ctx.voice.ratesUnavailable);
