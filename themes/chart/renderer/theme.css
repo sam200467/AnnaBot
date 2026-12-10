@@ -157,6 +157,8 @@ body {
 /* 章节名是一条缎带，骑在底板上沿（见下面「底板」），所以顶上多留一截。右上角那行小字（每个判定扣几分、落雪记了几次）
    跟缎带在同一高度，不单占一行：作者 2026-10-17 要图横一点，能省的高度都省了 */
 .panel { padding: 48px 28px 22px; }
+.panel + .panel { margin-top: 8px; }
+#jp-stats.panel { padding: 44px 24px 18px; }
 #mine.panel { padding-top: 30px; }
 .aside { position: absolute; top: 9px; right: 30px; max-width: 72%; text-align: right; font-size: 23px; line-height: 1.3; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .aside b { font-weight: 400; color: rgba(243, 227, 195, 0.9); }
@@ -185,6 +187,22 @@ body {
 .line-table .gap.done { font-size: 27px; color: rgba(214, 186, 132, 0.8); }
 /* 玩家已经到了的几档整行压暗一点，没到的那几档（要追的）亮着 */
 .line-table .reached:not(.gap) { opacity: 0.6; }
+
+/* ── 日服达成率（ChuniSupport）：一排三栏（鸟率 / 鸟+率 / AJ率），每栏下面并列同定数、同等级排名 ── */
+.jp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.jp-item { padding: 0 22px; display: flex; flex-direction: column; }
+.jp-item:first-child { padding-left: 4px; }
+.jp-item:last-child { padding-right: 4px; }
+.jp-item + .jp-item { border-left: 1px solid var(--water); }
+.jp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--water); }
+.jp-name { font-family: var(--hand-bold); font-weight: 700; font-size: 25px; line-height: 1.2; color: var(--label); white-space: nowrap; }
+.jp-name small { margin-left: 6px; font-family: var(--hand); font-weight: 400; font-size: 19px; color: var(--dim); }
+.jp-rate { font-family: var(--script); font-weight: 700; font-size: 36px; line-height: 1.05; color: var(--rating); white-space: nowrap; }
+.jp-ranks { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; }
+.jp-rank { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; white-space: nowrap; }
+.jp-rank small { font-family: var(--hand-bold); font-weight: 700; font-size: 22px; line-height: 1.2; color: var(--label); }
+.jp-rank b { font-weight: 400; font-size: 23px; line-height: 1.2; color: var(--dim); }
+.jp-rank b i { font-style: normal; font-family: var(--script); font-weight: 700; font-size: 28px; color: var(--cream); margin: 0 2px; }
 
 /* ── 你的成绩：左边一列总结，右边曲线（上下叠着的话图太高，作者 2026-10-17 要图横一点）── */
 .mine-body { display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: 30px; align-items: start; }

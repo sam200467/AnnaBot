@@ -61,6 +61,7 @@ Anna 平时可能正用「启动Anna.vbs」在后台跑（没有窗口，状态�
 | `src/song-search.cjs` | 认歌：简繁日汉字互通、假名和罗马音、拼错了给相近的候选（排名表在文件头）。数据是 `src/data/song-search.json`，由 `tools/build-song-search.cjs` 生成后提交 |
 | `src/score-math.cjs` | 单曲 Rating、OVER POWER、分数线和容错的算法（公式照落雪前端，拿真成绩核过），`/谱面分析` 用 |
 | `src/fit-diffs.cjs` | 拟合定数快照（EazyChu），`/拟合定数b30` 用；数据是 `src/data/fit-diffs.json`，由 `tools/build-fit-diffs.cjs` 生成后提交 |
+| `src/chart-stats.cjs` | 日服谱面达成率统计（ChuniSupport 静态 JSON + `data/cache/chunisupport-stats.json` 本地缓存，默认 12 小时自动刷新），`/达成率`（`/鸟率` `/鸟加率` `/aj率`）和 `/谱面分析` 共用 |
 | `src/over-power.cjs` | 全曲 OVER POWER 按分类、版本、等级拆开，推荐游玩（OP 还能涨最多），底色条件（按全部曲目已解锁算），`/OP进度` 用 |
 | `src/song-extras.cjs` | 落雪没有的曲目信息：日服上线日期、原创 / 彩绿 / 音击舞萌曲的对应角色、世界观厂牌 labels。数据是 `src/data/song-extras.json`，由 `tools/build-song-extras.cjs` 生成后提交 |
 | `src/song-tags.cjs` | 曲目分类标签：官方分类、世界观厂牌、音击 / 舞萌、BMS；别名和 `has(song, tag)`。数据是 `src/data/song-origins.json`（`tools/build-song-origins.cjs`）和 `src/data/song-bms.json`（`tools/build-song-bms.cjs`），`/分数列表 精灵记` 用 |
@@ -274,6 +275,13 @@ Anna 平时可能正用「启动Anna.vbs」在后台跑（没有窗口，状态�
   OP 百分比的颜色跟底色门槛一致：默认蓝，97.50% 金、99.00% 铂、99.50% 虹（金铂虹用共用色阶；作者不要照游戏 70/80/90/95 分档，
   会误导人以为够底色了）。细节见 `themes/over-power/README.md`。
 - 草图用 `node themes/over-power/design/render-real.cjs`（个人密钥）。
+
+## /达成率（水之精灵主题）
+
+- `src/features/rates.cjs` + `src/chart-stats.cjs` + `themes/rates/`（别名 `/鸟率`、`/鸟加率`、`/鸟+率`、`/aj率` 等）。查日服某定数（如 `/鸟率 14.1`）或某等级（如 `/鸟率 14`、`/aj率 14+ 逆序`）的鸟率（≥SSS）、鸟+率（≥SSS+）、AJ率（≥AJ）最低 / 最高 TOP 20，`binding: "none"` 免绑定出图。
+- 数据来自 ChuniSupport 静态统计（`data/cache/chunisupport-stats.json` 本地缓存，默认 12 小时自动刷新），纳入日服全曲、全难度（含红黄绿）、按日服定数归档；`official_idx` 对齐落雪曲目 ID 取曲绘与曲师，缺曲绘时展示 `✦ JP` 花押兜底；`/谱面分析` 共用同一份日服统计。
+- 作者选的：角色水之精灵（水の精霊，SUN PLUS，《慈雨》 ～ La Symphonie de Salacia: Agony Movement，立绘取 CHUNITHM Story Wiki）、背景 03 号艾瓦佐夫斯基《黑海（暴风雨初起）》、画框 F1 大都会 1975.1.2297 乌木嵌反向彩绘蓝玻璃水波纹箱式框（离线按奇数节镜像无缝拼成 2 倍横框）。
+- 固定横版 2800×1780，JPEG 76、1.5 倍输出（4200×2670，约 1.45 MB）。抬头右侧只留单格同档中位达成率统计牌（附各难度谱面张数），下方左 1～10、右 11～20 两张平行榜（不足 10 项收为单栏），底板与进度条按水之精灵的冰蓝水母伞裙、白蕾丝头纱、深靛发色与蓝宝石银杖配色。细节见 `themes/rates/README.md`。
 
 ## 落雪接口要点（2026-10-13 用真实密钥实测）
 

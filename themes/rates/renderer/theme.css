@@ -1,0 +1,133 @@
+/* 日服达成率排行（水之精灵主题）：横版 2800×1780，外圈大都会 1975.1.2297 乌木嵌反向彩绘蓝玻璃水波纹框（84px）。
+   背景是艾瓦佐夫斯基《黑海（暴风雨初起）》（1881），右栏半透明叠着水之精灵全身立绘（64% 不透明度、上下左右居中），
+   左栏抬头（配单格同档中位统计卡）+ 第 1～10、第 11～20 两张平行榜。
+   配色取自水之精灵立绘衣料（不铺暗漆底）：
+   - 表格与中位统计卡底板：半透明冰蓝星点水母伞裙与白蕾丝头纱（浅冰蓝珍珠白）
+   - 表头横梁：深靛短发与袖口深蓝褶边 + 银色蓝宝石法杖的双银蓝细线
+   - 达成率进度条：法杖蓝宝石色过渡到头顶绣球花与触手的蓝紫色 */
+:root {
+  --ink: #141e38;
+  --muted: #586987;
+  --subtle: #7485a3;
+  --hand: "Anna Hand", "Segoe UI Symbol", serif;
+  --hand-bold: "Anna Hand Bold", var(--hand);
+  --script: "Anna Script", var(--hand);
+  --script-heavy: "Anna Script Heavy", var(--hand);
+  --frame-w: 84px;
+  --content-w: 1684px;
+  --row-h: 112px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a101d; color: var(--ink); font-family: var(--hand); font-size: 26px; line-height: 1.3; }
+#page { position: relative; width: 2800px; height: 1780px; overflow: hidden; background: #0c1322; }
+
+/* 油画垫进画框内口 4px，免得露缝；内口压一圈深海暗影，让框有压在画布上的厚度 */
+.scene { position: absolute; inset: calc(var(--frame-w) - 4px); overflow: hidden; }
+.painting { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.shade { position: absolute; inset: 0; background:
+  linear-gradient(180deg, #060b16cc 0%, #060b1678 15%, #060b1600 28%),
+  linear-gradient(90deg, #060b16a6 0%, #060b1652 46%, #060b1600 66%),
+  linear-gradient(0deg, #060b16ad 0%, #060b1600 15%); }
+.scene::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 24px 8px #000000bf; pointer-events: none; }
+
+.fullbody { position: absolute; opacity: .64; pointer-events: none; z-index: 2; }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; display: block; }
+
+.content { position: absolute; left: 128px; top: 118px; width: var(--content-w); z-index: 4; }
+
+/* ── 抬头：左边大标题 + 范围说明，右边单格同档中位统计牌 ── */
+header { height: 212px; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 14px; gap: 28px; }
+.title { flex: 1; min-width: 0; color: #f3f7ff; text-shadow: 0 3px 12px #030712, 0 0 3px #030712; }
+h1 { margin: 0; font-size: 80px; font-weight: 500; letter-spacing: 6px; line-height: 1.14; white-space: nowrap; }
+.title p { margin: 14px 0 0; font-size: 26px; color: #d4e3f8; letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.stats { display: flex; gap: 14px; flex: none; }
+.stat { min-width: 248px; padding: 15px 26px 13px; border-radius: 4px;
+  background: linear-gradient(165deg, #f3f8ffeb 0%, #e1ecfbeb 58%, #d2e2f7eb 100%);
+  border: 1px solid #86ace0;
+  box-shadow: inset 0 0 0 3px #ffffffbf, 0 6px 18px #02081699;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.stat label { font-size: 23px; color: #43577d; letter-spacing: 2px; margin-bottom: 4px; white-space: nowrap; }
+.stat .val { font: 700 38px/1.15 var(--script-heavy); color: #132042; white-space: nowrap; }
+.stat .sub { margin-top: 4px; font-size: 20px; color: #53678c; white-space: nowrap; }
+
+/* ── 两张平行 10 行榜（不足 10 项时单栏展开，不留空表框） ── */
+.boards { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 10px; }
+.boards.single { grid-template-columns: minmax(0, 1080px); }
+.board { position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: linear-gradient(168deg, #f5f9fff2 0%, #e9f1fcf2 50%, #dce8f8f2 100%);
+  border: 1px solid #759ad0;
+  box-shadow: inset 0 0 0 5px #f9fcffcc, inset 0 0 0 6px #95b0d9b3, 0 10px 26px #020713b3; }
+
+/* 表头：深靛发色与深蓝褶边 + 银蓝宝石双细线 */
+.board h2 { position: relative; margin: 0; height: 68px; padding: 0 22px; display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(180deg, #1e3161 0%, #132044 68%, #0d1733 100%);
+  border-bottom: 4px double #8cb4ea;
+  font-size: 33px; font-weight: 500; letter-spacing: 4px; color: #eef5ff; text-shadow: 0 1px 3px #000c; white-space: nowrap; }
+.board h2::before { content: "✦"; font-size: 22px; color: #8ec5ff; text-shadow: 0 0 8px #5da6ff99; }
+.board h2 .span-rate { margin-left: auto; font: 700 26px var(--script); letter-spacing: 0; color: #bdd7fb; }
+
+.rows { list-style: none; margin: 0; padding: 6px 16px 8px; }
+.row { position: relative; display: grid; grid-template-columns: 58px 88px minmax(0, 1fr) 174px; align-items: center; column-gap: 13px;
+  height: var(--row-h); border-bottom: 1px solid #35508429; }
+.row:last-child { border-bottom: none; }
+
+/* 名次：前三名用金银铜圆章，4～20 用衬线粗数字 */
+.rank { display: flex; align-items: center; justify-content: center; }
+.rank .no { font: 700 34px/1 Georgia, serif; color: #3c4f76; }
+.rank .medal { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 700 27px/1 Georgia, serif; color: #2b1a0c; box-shadow: 0 2px 5px #0006, inset 0 0 0 2px #fff6da88; }
+.rank .medal.m1 { background: radial-gradient(circle at 35% 30%, #fff3cf, #d9b467 60%, #9f7b39); }
+.rank .medal.m2 { background: radial-gradient(circle at 35% 30%, #ffffff, #c6ccd3 60%, #8d949d); }
+.rank .medal.m3 { background: radial-gradient(circle at 35% 30%, #ffe2c8, #c88a5a 60%, #8b5631); }
+
+/* 曲绘：共用难度颜料色边框；缺图（如未缓存或日服新曲）展示深海蓝宝石花押兜底 */
+.jacket { position: relative; width: 88px; height: 88px; margin: 0; flex: none; }
+.jacket img { display: block; width: 100%; height: 100%; object-fit: cover; background: #19243d;
+  box-shadow: 0 0 0 3px var(--frame), 0 3px 7px #0007; }
+.jacket.missing img { display: none; }
+.jacket.missing::before { content: "✦ JP"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #273e73, #131f3d 75%);
+  color: #b9d5ff; font: 700 22px var(--hand-bold); letter-spacing: 2px;
+  box-shadow: 0 0 0 3px var(--frame), inset 0 0 0 1px #8eb7ef66, 0 3px 7px #0007; }
+
+/* 中栏：第 1 行曲名，第 2 行难度 + 日服定数 + 曲师，第 3 行其余两项达成率参考 + 样本人数 */
+.main { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.title-line { height: 35px; font-family: var(--hand-bold); font-weight: 700; font-size: 27px; line-height: 35px; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title-line.greek { width: 200%; height: 70px; font-size: 54px; line-height: 70px; font-weight: 900; zoom: .5; }
+
+.facts { display: flex; align-items: baseline; gap: 8px; height: 31px; white-space: nowrap; overflow: hidden; }
+.diff { font: 700 20px var(--hand-bold); letter-spacing: 1px; color: var(--diff-ink); flex: none; }
+.const { font: 700 27px/1.1 var(--script); color: var(--diff-ink); flex: none; }
+.sep { color: #7b8dab; font-size: 20px; flex: none; }
+.artist { font-size: 20px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+.sub-rates { display: flex; align-items: baseline; gap: 12px; height: 26px; font-size: 20px; color: #3f537a; white-space: nowrap; }
+.sub-rates b { font: 700 21px/1 var(--script); color: #22355c; margin-left: 3px; }
+.sub-rates .players { color: var(--subtle); font-size: 19px; margin-left: auto; }
+
+/* 右栏：主达成率大字（Anna Script Heavy）+ 水母蓝紫渐变进度条（带同档中位刻度线） */
+.rate-col { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 7px; }
+.rate-val { font: 700 38px/1 var(--script-heavy); color: #111c3b; letter-spacing: -.5px; white-space: nowrap; }
+.rate-val .pct { font-size: 26px; margin-left: 2px; color: #364b75; }
+.bar-track { position: relative; width: 100%; height: 11px; border-radius: 999px;
+  background: #c7d6ec; box-shadow: inset 0 1px 2px #0f1e3d38; overflow: visible; }
+.bar-fill { height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #2350a2 0%, #467fd3 58%, #8372dc 100%);
+  box-shadow: inset 0 1px 0 #ffffff66; }
+.bar-median { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #1c2f5ce6;
+  box-shadow: 0 0 0 1px #ffffffaa; border-radius: 1px; }
+
+/* 难度颜料色（共用浅底色系） */
+.d0 { --frame: #4f8b52; --diff-ink: #2f5a31; }
+.d1 { --frame: #c28b25; --diff-ink: #7a5208; }
+.d2 { --frame: #b4362f; --diff-ink: #8a231c; }
+.d3 { --frame: #7c3a95; --diff-ink: #55216b; }
+.d4 { --frame: #9b1219; --diff-ink: #1a0a0b; }
+.d4 .jacket img { box-shadow: 0 0 0 2px #120607, 0 0 0 3px #9b1219, 0 0 0 4px #141428cc, 0 3px 6px #0006; }
+.d5 { --frame: #4a5fa8; --diff-ink: #33427a; }
+
+footer { position: absolute; left: 128px; bottom: 94px; width: var(--content-w); z-index: 4;
+  text-shadow: 0 2px 6px #030712, 0 0 2px #030712; }
+footer p { margin: 0; font-size: 23px; color: #d2e0f5; }

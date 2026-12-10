@@ -115,12 +115,14 @@ function playerView({ best, history, ranking }, constant, { isSelf = true } = {}
 }
 
 // song、chart：曲库里的曲目和谱面；player：loadPlayer 拿来的（没绑定、没打过是 null）；extras：song-extras.cjs；
-// fitDiffs：拟合定数表（src/fit-diffs.cjs，/拟合定数b30 也用）。表里没有这张谱面就是 null，图上不写
-function buildData({ song, chart, catalog, extras = null, fitDiffs = null, player = null, isSelf = true, now = new Date() }) {
+// fitDiffs：拟合定数表（src/fit-diffs.cjs，/拟合定数b30 也用）；chartStats：日服达成率统计（src/chart-stats.cjs）。表里没有就是 null，图上不画
+function buildData({ song, chart, catalog, extras = null, fitDiffs = null, chartStats = null, player = null, isSelf = true, now = new Date() }) {
   const notes = chart.notes || {};
   const constant = chart.difficulty !== WORLDS_END && Number(chart.level_value) > 0 ? Number(chart.level_value) : null;
   // 拟合定数只对普通难度有意义：WORLD'S END 没有定数，EazyChu 的表里也没有
   const fitConstant = constant && fitDiffs ? fitDiffs.get(song.id, chart.difficulty) : null;
+  // 日服达成率（ChuniSupport）：只对普通难度统计，按日服定数归档，WORLD'S END 或表里没有的谱面不画
+  const jpStats = constant && chartStats ? chartStats.lookupChart(song.id, chart.difficulty, { title: song.title }) : null;
   const view = player ? playerView(player, constant, { isSelf }) : null;
   const unit = unitLoss(notes.total);
   return {
@@ -147,6 +149,7 @@ function buildData({ song, chart, catalog, extras = null, fitDiffs = null, playe
     // 每个判定扣几分：JUSTICE 小，留两位；ATTACK、MISS 留一位
     unit: { justice: Math.round(unit.justice * 100) / 100, attack: Math.round(unit.attack * 10) / 10, miss: Math.round(unit.miss * 10) / 10 },
     lines: scoreLines(notes.total, constant, view ? view.score : undefined),
+    jpStats,
     player: view,
     time: stamp(now),
   };
@@ -215,12 +218,18 @@ module.exports = Object.assign({
       kind: "chart",
       label: "谱面分析图",
       render: async () => {
-        const { assets, renderer, songExtras, fitDiffs } = ctx.services;
-        const player = api ? await loadPlayer(api, song.id, chart.difficulty, { log: ctx.log }) : null;
-        const data = buildData({ song, chart, catalog, extras: songExtras, fitDiffs, player, isSelf });
+        const { assets, renderer, songExtras, fitDiffs, chartStats } = ctx.services;
+        // ChuniSupport 拉不到不拦着谱面分析出图，只是少画「日服达成率」那一块
+        const [player] = await Promise.all([
+          api ? loadPlayer(api, song.id, chart.difficulty, { log: ctx.log }) : null,
+          chartStats ? chartStats.ensureReady().catch((error) => {
+            ctx.log("⚠ ChuniSupport 统计暂不可用（谱面分析跳过日服达成率）：" + error.message);
+          }) : null,
+        ]);
+        const data = buildData({ song, chart, catalog, extras: songExtras, fitDiffs, chartStats, player, isSelf });
         await attachAssets(data, assets);
-        // 油画纹理多，出 JPEG 质量 76（同 /b50、/单曲）：两倍图 4480×2850 左右约 1.5 MB。页面 2240 宽、高跟着内容走，视口给大一点
-        const image = await renderer.render("chart", data, { width: 2300, height: 1500, format: "jpeg", quality: 76 });
+        // 油画纹理多，出 JPEG 质量 76（同 /b50、/单曲）：页面 2240 宽、高跟着内容走，视口给大一点
+        const image = await renderer.render("chart", data, { width: 2300, height: 1700, format: "jpeg", quality: 76 });
         return { buffer: image.buffer };
       },
     });

@@ -38,8 +38,9 @@
   "renderScale": 2,
   "browserPath": "",
 
-  "_落雪": "catalogRefreshHours：多久从落雪重新拉一次曲库和别名；oauthKeepAliveDays：授权玩家这么多天没用过，就替他刷新一次令牌（落雪的刷新令牌 30 天不用就过期）。",
+  "_落雪": "catalogRefreshHours：多久从落雪重新拉一次曲库和别名；chartStatsRefreshHours：多久从 ChuniSupport 重新拉一次日服达成率统计（默认 12 小时）；oauthKeepAliveDays：授权玩家这么多天没用过，就替他刷新一次令牌（落雪的刷新令牌 30 天不用就过期）。",
   "catalogRefreshHours": 6,
+  "chartStatsRefreshHours": 12,
   "oauthKeepAliveDays": 20,
 
   "_日志": "日志在 workDir/logs/，按天一个文件，保留 logKeepDays 天。",

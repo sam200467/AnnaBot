@@ -147,6 +147,21 @@ test("buildData：拟合定数从 EazyChu 的表里拿（跟官方定数分开�
   assert.equal(worldsEnd.chart.fitConstant, null);
 });
 
+test("buildData：日服达成率从 chartStats 拿；WE 和表里没有的谱面是 null", async (t) => {
+  const catalog = await loadCatalog(t);
+  const sample = {
+    constant: 13.5, level: "13+", playerCount: 3124, updatedAt: "2026-12-10T06:01:05+09:00", updatedDate: "2026.12.10",
+    sss: { rate: 0.78, constRank: 35, constTotal: 69, levelRank: 132, levelTotal: 388 },
+    sssp: { rate: 0.62, constRank: 27, constTotal: 69, levelRank: 93, levelTotal: 388 },
+    aj: { rate: 0.50, constRank: 14, constTotal: 69, levelRank: 59, levelTotal: 388 },
+  };
+  const chartStats = { lookupChart: (songId, levelIndex) => (songId === 853 && levelIndex === 3 ? sample : null) };
+  const song = catalog.getSong(853);
+  assert.deepEqual(buildData({ song, chart: catalog.chart(song, 3), catalog, chartStats }).jpStats, sample);
+  assert.equal(buildData({ song: catalog.getSong(851), chart: catalog.chart(catalog.getSong(851), 3), catalog, chartStats }).jpStats, null);
+  assert.equal(buildData({ song: catalog.getSong(8020), chart: catalog.chart(catalog.getSong(8020), 5), catalog, chartStats }).jpStats, null);
+});
+
 // ── 端到端 ──
 async function setup(t) {
   const qq = createMockOfficial();
@@ -280,19 +295,19 @@ test("chart 主题：示例数据（带曲线）、没有玩家、玩家没曲�
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   const renderer = createRenderer({ themesDir: path.join(ROOT, "themes"), scale: 1, tmpDir: tmp });
   const full = exampleData();
-  const out = await renderer.render("chart", full, { width: 2300, height: 1500, format: "jpeg" });
+  const out = await renderer.render("chart", full, { width: 2300, height: 1700, format: "jpeg" });
   assert.equal(out.width, 2240);
-  assert.ok(out.height > 1280 && out.height < 1500, "带曲线的高度：" + out.height);
-  // 没有玩家那块：顺便去掉拟合定数、换一个长版本名（PARADISE LOST），主题都要撑得住
-  const bare = { ...exampleData(), player: null };
+  assert.ok(out.height > 1280 && out.height < 1800, "带曲线的高度：" + out.height);
+  // 没有玩家和日服达成率那两块：顺便去掉拟合定数、换一个长版本名（PARADISE LOST），主题都要撑得住
+  const bare = { ...exampleData(), jpStats: null, player: null };
   bare.chart = { ...bare.chart, fitConstant: null };
   bare.song = { ...bare.song, version: "PARADISE LOST" };
   bare.lines = bare.lines.map(({ gap: _g, gapJustice: _j, ...line }) => line);
-  const short = await renderer.render("chart", bare, { width: 2300, height: 1500, format: "jpeg" });
+  const short = await renderer.render("chart", bare, { width: 2300, height: 1700, format: "jpeg" });
   assert.deepEqual([short.width, short.height], [2240, 1280]);
   const noted = exampleData();
   Object.assign(noted.player, { history: [], plays: 0, hidden: 0, note: V.chartHistoryPrivate(true) });
-  const withNote = await renderer.render("chart", noted, { width: 2300, height: 1500, format: "jpeg" });
+  const withNote = await renderer.render("chart", noted, { width: 2300, height: 1700, format: "jpeg" });
   assert.equal(withNote.width, 2240);
   await renderer.idle();
   assert.deepEqual(fs.readdirSync(tmp), [], "浏览器临时目录都删掉了");

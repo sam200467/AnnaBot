@@ -78,6 +78,34 @@
       "gapJustice": null
     }
   ],
+  "jpStats": {
+    "constant": 13.5,
+    "level": "13+",
+    "playerCount": 3124,
+    "updatedAt": "2026-12-10T06:01:05+09:00",
+    "updatedDate": "2026.12.10",
+    "sss": {
+      "rate": 0.7778489116517285,
+      "constRank": 35,
+      "constTotal": 69,
+      "levelRank": 132,
+      "levelTotal": 388
+    },
+    "sssp": {
+      "rate": 0.6267605633802817,
+      "constRank": 27,
+      "constTotal": 69,
+      "levelRank": 93,
+      "levelTotal": 388
+    },
+    "aj": {
+      "rate": 0.5022407170294494,
+      "constRank": 14,
+      "constTotal": 69,
+      "levelRank": 59,
+      "levelTotal": 388
+    }
+  },
   "player": {
     "score": 1006812,
     "rank": "ssp",

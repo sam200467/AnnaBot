@@ -86,7 +86,7 @@ test("功能表变了改内容、白名单变了增删群，都不重建", async
   await s.sync({ groups: ["G1", "G2"] });
   const ids = [...s.qq.state.panels.keys()];
   const from = s.qq.state.panelCalls.length;
-  assert.equal(await s.sync({ features: [...features, extra], groups: ["G2", "G3"] }), "群聊更新了内容和群（2 个群），私聊更新了内容");
+  assert.equal(await s.sync({ features: features.filter((f) => f.name !== "help").concat(extra), groups: ["G2", "G3"] }), "群聊更新了内容和群（2 个群），私聊更新了内容");
   assert.deepEqual([...s.qq.state.panels.keys()], ids);
   assert.ok(!s.writes(from).some((call) => call.method === "POST" || call.method === "DELETE"));
   assert.deepEqual([...s.byScope("group")[0].targets].sort(), ["G2", "G3"]);
@@ -137,6 +137,6 @@ test("40030009（面板上还有操作没做完）等一下重试", async (t) =>
 test("说明超长时在本地拦下，一个请求都不发", async (t) => {
   const s = await setup(t);
   const long = { ...extra, summary: "这句说明写得太长了，超过了指令面板的十五个汉字" };
-  await assert.rejects(s.sync({ features: [...features, long] }), /\/测试 的面板说明/);
+  await assert.rejects(s.sync({ features: features.filter((f) => f.name !== "help").concat(long) }), /\/测试 的面板说明/);
   assert.equal(s.qq.state.panelCalls.length, 0);
 });

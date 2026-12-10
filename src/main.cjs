@@ -22,6 +22,12 @@ async function main() {
   log("曲库：" + services.catalog.size + " 首，" + services.catalog.currentVersion().title +
     ({ cache: "（本地缓存）", lxns: "（刚从落雪拉取）", "stale-cache": "（⚠ 落雪拉不到，用的旧缓存）" })[loaded.source]);
   services.catalog.start();
+  // 日服谱面达成率统计（ChuniSupport）在后台预热并定时刷新，拉不到时不拦着机器人启动
+  services.chartStats.ready()
+    .then((r) => log("ChuniSupport 统计：" + services.chartStats.size + " 张谱面" +
+      ({ memory: "（内存）", cache: "（本地缓存）", remote: "（刚从 ChuniSupport 拉取）", "stale-cache": "（⚠ 拉取失败，用的旧缓存）" })[r.source]))
+    .catch((error) => log("⚠ ChuniSupport 统计预热失败（查的时候会再试）：" + error.message));
+  services.chartStats.start();
 
   // 很久没查分的人的刷新令牌，在 30 天过期之前替他续上。每 6 小时看一次。
   const keepAliveMs = config.oauthKeepAliveDays * 24 * 60 * 60 * 1000;
@@ -37,6 +43,7 @@ async function main() {
   const shutdown = async () => {
     bot.stop();
     services.catalog.stop();
+    services.chartStats.stop();
     await services.vault.flush();
     setTimeout(() => process.exit(0), 200);
   };

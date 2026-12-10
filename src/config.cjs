@@ -27,6 +27,7 @@ const DEFAULTS = Object.freeze({
   browserPath: "",
   renderScale: 2,
   catalogRefreshHours: 6,
+  chartStatsRefreshHours: 12,
   oauthKeepAliveDays: 20,
   logKeepDays: 14,
 });

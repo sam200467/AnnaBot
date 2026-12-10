@@ -244,6 +244,7 @@ function createCommands({ features, services, config = {}, send, now = Date.now,
     const ctx = {
       event,
       feature,
+      word: parsed.word,
       args: parsed.args,
       rawArgs: parsed.rawArgs,
       userId,

@@ -38,7 +38,7 @@ function createAnnaBot(config, deps = {}) {
     catalog: deps.catalog, maimaiCatalog: deps.maimaiCatalog,
     assets: deps.assets, maimaiAssets: deps.maimaiAssets,
     renderer: deps.renderer, songExtras: deps.songExtras,
-    songTags: deps.songTags, fitDiffs: deps.fitDiffs, historyStore: deps.historyStore,
+    songTags: deps.songTags, fitDiffs: deps.fitDiffs, chartStats: deps.chartStats, historyStore: deps.historyStore,
   };
   const startedAt = now();
   const updateNotice = createUpdateNotice(config, { log });
