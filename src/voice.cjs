@@ -109,6 +109,32 @@ const V = {
   popularUsage: "用法：/热门谱面，后面不用写别的。近 7 天和近 30 天两张榜画在一张图上；绑定了的话，你在这些谱面上的成绩也会画上去。",
   popularEmpty: "落雪的热门榜现在是空的……过一会儿再来看吧。",
 
+  // ── /段位 ──
+  courseOverview: (categories) => {
+    const total = categories.reduce((s, c) => s + c.courses.length, 0);
+    const lines = categories.map((c) => "· " + c.name + "（" + c.courses.length + " 组）");
+    return "中二节奏段位表（当前收录 " + categories.length + " 档共 " + total + " 组）：\n" +
+      lines.join("\n") + "\n" +
+      "用法：\n" +
+      "· 按档位出图：/段位 1 ～ /段位 5、/段位 无限、/段位 sp\n" +
+      "· 按课题组查详情：如「/段位 精灵记」「/段位 WACCA」「/段位 千夏」\n" +
+      "（绑定账号后会自动叠上你的单曲成绩，发无参数「/段位」也会按你的段位章自动挑一档）";
+  },
+  courseAutoCaption: ({ category, reason, currentCategory, isSelf }) => {
+    const who = isSelf ? "你" : "TA";
+    const head = reason === "next"
+      ? (who + "已经拿齐了 " + currentCategory + " 的缎带，先替" + who + "翻到下一档 " + category + "。")
+      : reason === "emblem"
+        ? ("按" + who + "当前佩戴的段位章，先展示了 " + category + "。")
+        : ("先按" + who + "当前的 Rating 展示了 " + category + "。");
+    return head + "想看别的档位可发「/段位 1~5 / 无限 / sp」，或搜课题名（如「/段位 精灵记」）。";
+  },
+  courseNotFound: (query) => "没找到「" + query + "」对应的段位档位或课题组……\n" +
+    "按档位查可以写：/段位 1~5、/段位 无限、/段位 sp；也可以写课题名的一部分（如「/段位 精灵记」「/段位 WACCA」）。",
+  courseAmbiguous: (query, lines, more) => "「" + query + "」对上了不止一组段位，把名字写得再具体一点吧：\n" +
+    lines.join("\n") + (more > 0 ? "\n……还有 " + more + " 组" : ""),
+  courseUnavailable: "落雪的段位列表暂时连不上，本地也没有缓存……过一会儿再试试吧。",
+
   // ── /达成率（/鸟率、/鸟加率、/aj率）──
   ratesUsage: "用法：/鸟率 14.1 正序、/鸟+率 14+ 逆序、/aj率 14 正序（或 /达成率 15.1 SSS+ 正序）\n" +
     "· 必须写明「正序/顺序」（达成率从高到低前 20）或「逆序/倒序」（达成率从低到高倒数 20）\n" +

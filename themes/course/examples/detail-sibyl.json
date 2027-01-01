@@ -1,0 +1,489 @@
+{
+  "view": "detail",
+  "category": "CLASS Ⅳ",
+  "emblemId": 4,
+  "course": {
+    "id": 43007,
+    "name": "シビュラ精霊記 Random Set",
+    "category": "CLASS Ⅳ",
+    "life": 100,
+    "recover": 0,
+    "damage": {
+      "justiceCritical": 0,
+      "justice": 0,
+      "attack": 1,
+      "miss": 1
+    },
+    "mode": "pools"
+  },
+  "sections": [
+    {
+      "kind": "pool",
+      "trackNo": 1,
+      "title": "TRACK 1 候选曲池",
+      "subtitle": "10 首随机抽 1 · 定数 12.8 ～ 13.9",
+      "cards": [
+        {
+          "kind": "song",
+          "trackNo": 1,
+          "id": 850,
+          "title": "《混乱》 ～ Muspell",
+          "artist": "Norn",
+          "levelIndex": 3,
+          "level": "13+",
+          "constant": 13.7,
+          "notesTotal": 1620,
+          "noteDesigner": "écologie",
+          "jacketId": 850,
+          "jacket": "lxns:jacket/850",
+          "score": {
+            "score": 1009420,
+            "rank": "sssp",
+            "clear": "catastrophy",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 15.85
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 2,
+          "id": 851,
+          "title": "《理想》 ～ Cloudland",
+          "artist": "Shi Kuang Lee feat.A-Tz",
+          "levelIndex": 3,
+          "level": "12+",
+          "constant": 12.8,
+          "notesTotal": 1562,
+          "noteDesigner": "Six Dimensio'N' Motor",
+          "jacketId": 851,
+          "jacket": "lxns:jacket/851",
+          "score": {
+            "score": 1008650,
+            "rank": "sss",
+            "clear": "brave",
+            "fullCombo": "fullcombo",
+            "fullChain": null,
+            "rating": 14.91
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 3,
+          "id": 852,
+          "title": "《逃避》 ～ The Deserter",
+          "artist": "Bo-Xun Lin 林柏勲",
+          "levelIndex": 3,
+          "level": "13+",
+          "constant": 13.9,
+          "notesTotal": 1963,
+          "noteDesigner": "Hyphen Hecto Philharmonic Orchestra",
+          "jacketId": 852,
+          "jacket": "lxns:jacket/852",
+          "score": {
+            "score": 1007910,
+            "rank": "sss",
+            "clear": "hard",
+            "fullCombo": null,
+            "fullChain": null,
+            "rating": 15.94
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 4,
+          "id": 853,
+          "title": "《最愛》 ～ Curse",
+          "artist": "James Landino feat.N i i",
+          "levelIndex": 3,
+          "level": "13+",
+          "constant": 13.5,
+          "notesTotal": 1497,
+          "noteDesigner": "月梟",
+          "jacketId": 853,
+          "jacket": "lxns:jacket/853",
+          "score": {
+            "score": 1009880,
+            "rank": "sssp",
+            "clear": "absolute",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 15.65
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 5,
+          "id": 1029,
+          "title": "《狂乱》 ～ Cataclysm",
+          "artist": "3R2 as Katzeohr",
+          "levelIndex": 3,
+          "level": "13+",
+          "constant": 13.7,
+          "notesTotal": 2000,
+          "noteDesigner": "écologie",
+          "jacketId": 1029,
+          "jacket": "lxns:jacket/1029",
+          "score": {
+            "score": 1006420,
+            "rank": "ssp",
+            "clear": "clear",
+            "fullCombo": null,
+            "fullChain": null,
+            "rating": 15.48
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 6,
+          "id": 1031,
+          "title": "《信仰》 ～ Eudaimonia",
+          "artist": "空氣載體 The AirCarrier",
+          "levelIndex": 3,
+          "level": "13+",
+          "constant": 13.8,
+          "notesTotal": 1795,
+          "noteDesigner": "《檸檬》 ～ Fruit",
+          "jacketId": 1031,
+          "jacket": "lxns:jacket/1031",
+          "score": {
+            "score": 1008110,
+            "rank": "sss",
+            "clear": "hard",
+            "fullCombo": "fullcombo",
+            "fullChain": null,
+            "rating": 15.86
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 7,
+          "id": 2091,
+          "title": "《紀律》 ～ As One",
+          "artist": "James Landino feat.Nikki Simmons",
+          "levelIndex": 3,
+          "level": "13+",
+          "constant": 13.9,
+          "notesTotal": 1616,
+          "noteDesigner": "月梟",
+          "jacketId": 2091,
+          "jacket": "lxns:jacket/2091",
+          "score": {
+            "score": 1009120,
+            "rank": "sssp",
+            "clear": "brave",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 16.05
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 8,
+          "id": 2092,
+          "title": "《種子》 ～ Set You Free",
+          "artist": "Iris",
+          "levelIndex": 3,
+          "level": "13+",
+          "constant": 13.8,
+          "notesTotal": 3271,
+          "noteDesigner": "Redarrow",
+          "jacketId": 2092,
+          "jacket": "lxns:jacket/2092",
+          "score": null
+        },
+        {
+          "kind": "song",
+          "trackNo": 9,
+          "id": 2458,
+          "title": "《楽土》 ～ One and Only One",
+          "artist": "Victor Kong & Yukino",
+          "levelIndex": 3,
+          "level": "13+",
+          "constant": 13.6,
+          "notesTotal": 1743,
+          "noteDesigner": "ミニミライト",
+          "jacketId": 2458,
+          "jacket": "lxns:jacket/2458",
+          "score": {
+            "score": 1007600,
+            "rank": "sss",
+            "clear": "clear",
+            "fullCombo": null,
+            "fullChain": null,
+            "rating": 15.61
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 10,
+          "id": 2459,
+          "title": "《散華》 ～ EMBARK",
+          "artist": "Farhan Sarasin",
+          "levelIndex": 3,
+          "level": "13",
+          "constant": 13.4,
+          "notesTotal": 2168,
+          "noteDesigner": "月梟",
+          "jacketId": 2459,
+          "jacket": "lxns:jacket/2459",
+          "score": null
+        }
+      ],
+      "played": 8,
+      "sss": 7,
+      "aj": 3
+    },
+    {
+      "kind": "pool",
+      "trackNo": 2,
+      "title": "TRACK 2 候选曲池",
+      "subtitle": "8 首随机抽 1 · 定数 14.0 ～ 14.6",
+      "cards": [
+        {
+          "kind": "song",
+          "trackNo": 1,
+          "id": 854,
+          "title": "《運命》 ～ Ray of Hope",
+          "artist": "3R2",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14.3,
+          "notesTotal": 2033,
+          "noteDesigner": "A Lucidness",
+          "jacketId": 854,
+          "jacket": "lxns:jacket/854",
+          "score": {
+            "score": 1008940,
+            "rank": "sss",
+            "clear": "hard",
+            "fullCombo": "fullcombo",
+            "fullChain": null,
+            "rating": 16.44
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 2,
+          "id": 1030,
+          "title": "《投影》 ～ Oh My Baby Doll",
+          "artist": "Ring feat.SLSMusic",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14.4,
+          "notesTotal": 1666,
+          "noteDesigner": "A Lucidness",
+          "jacketId": 1030,
+          "jacket": "lxns:jacket/1030",
+          "score": {
+            "score": 1009560,
+            "rank": "sssp",
+            "clear": "brave",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 16.55
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 3,
+          "id": 1032,
+          "title": "《選別》 ～ Refuge",
+          "artist": "Iris",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14.1,
+          "notesTotal": 2543,
+          "noteDesigner": "月梟 as 六次元モーター",
+          "jacketId": 1032,
+          "jacket": "lxns:jacket/1032",
+          "score": null
+        },
+        {
+          "kind": "song",
+          "trackNo": 4,
+          "id": 1033,
+          "title": "《本能》 ～ ReCoda",
+          "artist": "Spiegel vs Yukino",
+          "levelIndex": 3,
+          "level": "14+",
+          "constant": 14.6,
+          "notesTotal": 1718,
+          "noteDesigner": "Sacred key \"Mistilteinn\"",
+          "jacketId": 1033,
+          "jacket": "lxns:jacket/1033",
+          "score": {
+            "score": 1010000,
+            "rank": "sssp",
+            "clear": "catastrophy",
+            "fullCombo": "alljusticecritical",
+            "fullChain": "fullchain2",
+            "rating": 16.75
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 5,
+          "id": 2090,
+          "title": "《自戒》 ～ Paganelope",
+          "artist": "Warak",
+          "levelIndex": 3,
+          "level": "14+",
+          "constant": 14.6,
+          "notesTotal": 1802,
+          "noteDesigner": "A Lucidness",
+          "jacketId": 2090,
+          "jacket": "lxns:jacket/2090",
+          "score": {
+            "score": 1007820,
+            "rank": "sss",
+            "clear": "clear",
+            "fullCombo": null,
+            "fullChain": null,
+            "rating": 16.63
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 6,
+          "id": 2093,
+          "title": "《偏愛》 ～ Shattered Memories",
+          "artist": "3R2",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14.4,
+          "notesTotal": 1677,
+          "noteDesigner": "Piercing Blade",
+          "jacketId": 2093,
+          "jacket": "lxns:jacket/2093",
+          "score": null
+        },
+        {
+          "kind": "song",
+          "trackNo": 7,
+          "id": 2457,
+          "title": "《真紅》 ～ Pavane Pour La Flamme",
+          "artist": "林柏勲 Bo-Xun Lin feat.幻子 Maboroshiko",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14.1,
+          "notesTotal": 1796,
+          "noteDesigner": "Fahrenheit 212",
+          "jacketId": 2457,
+          "jacket": "lxns:jacket/2457",
+          "score": {
+            "score": 1008330,
+            "rank": "sss",
+            "clear": "hard",
+            "fullCombo": "fullcombo",
+            "fullChain": null,
+            "rating": 16.18
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 8,
+          "id": 2460,
+          "title": "《慈雨》 ～ La Symphonie de Salacia: Agony Movement",
+          "artist": "Jehezukiel (feat.Sagi & KURORAK)",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14,
+          "notesTotal": 2011,
+          "noteDesigner": "ロシェ＠ペンギン",
+          "jacketId": 2460,
+          "jacket": "lxns:jacket/2460",
+          "score": {
+            "score": 1009080,
+            "rank": "sssp",
+            "clear": "brave",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 16.15
+          }
+        }
+      ],
+      "played": 6,
+      "sss": 6,
+      "aj": 3
+    },
+    {
+      "kind": "pool",
+      "trackNo": 3,
+      "title": "TRACK 3 候选曲池",
+      "subtitle": "2 首随机抽 1 · 定数 15.1 ～ 15.2",
+      "cards": [
+        {
+          "kind": "song",
+          "trackNo": 1,
+          "id": 918,
+          "title": "《破滅》 ～ Rhapsody for The End",
+          "artist": "Spiegel vs Ice",
+          "levelIndex": 3,
+          "level": "15",
+          "constant": 15.2,
+          "notesTotal": 2811,
+          "noteDesigner": "六次元モーター vs Moon Strix",
+          "jacketId": 918,
+          "jacket": "lxns:jacket/918",
+          "score": {
+            "score": 1006850,
+            "rank": "ssp",
+            "clear": "hard",
+            "fullCombo": null,
+            "fullChain": null,
+            "rating": 17.07
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 2,
+          "id": 2461,
+          "title": "《創造》 ～ Cries, beyond The End",
+          "artist": "Katzeohr & Spiegel",
+          "levelIndex": 3,
+          "level": "15",
+          "constant": 15.1,
+          "notesTotal": 3550,
+          "noteDesigner": "Lemon possessed by MONSTER",
+          "jacketId": 2461,
+          "jacket": "lxns:jacket/2461",
+          "score": {
+            "score": 1007740,
+            "rank": "sss",
+            "clear": "clear",
+            "fullCombo": null,
+            "fullChain": null,
+            "rating": 17.12
+          }
+        }
+      ],
+      "played": 2,
+      "sss": 1,
+      "aj": 0
+    }
+  ],
+  "scored": true,
+  "hasFullScores": true,
+  "isSelf": true,
+  "player": {
+    "name": "测试玩家",
+    "level": 68,
+    "reborn": 1,
+    "rating": 16.42,
+    "trophy": {
+      "name": "《本能》～ReCoda",
+      "color": "platina"
+    },
+    "classEmblem": {
+      "base": 3,
+      "medal": 4
+    },
+    "plateId": 20002,
+    "characterId": 10090,
+    "plate": "lxns:plate/20002",
+    "character": "lxns:character/10090"
+  },
+  "time": "2026-12-31 23:46",
+  "example": true
+}

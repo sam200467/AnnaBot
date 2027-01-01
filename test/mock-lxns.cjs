@@ -80,6 +80,34 @@ function createMockLxns(options = {}) {
     aliasList: options.aliasList || { aliases: [{ song_id: 3, aliases: ["bbkkbkk"] }, { song_id: 407, aliases: ["混沌"] }, { song_id: 999, aliases: ["不存在"] }] },
     shares: new Map(),        // "年份/token" -> 公开分享的年度总结
     popular: options.popular || {},   // { week, month }：热门谱面（chunithm/song/popular 的 data），没给的时段是空榜
+    courseList: options.courseList || {
+      courses: [
+        {
+          id: 40000, name: "First Step", category: "CLASS Ⅰ", life: 50, recover: 10,
+          damage: { justice_critical: 0, justice: 0, attack: 0, miss: 1 },
+          songs: [{ id: 3, title: "B.B.K.K.B.K.K.", difficulty: 3 }, { id: 407, title: "混沌を越えし我らが神聖なる調律主を讃えよ", difficulty: 3 }, { id: 3, title: "B.B.K.K.B.K.K.", difficulty: 3 }],
+        },
+        {
+          id: 40004, name: "CLASS认定 - I - Random", category: "CLASS Ⅰ", life: 50, recover: 10,
+          damage: { justice_critical: 0, justice: 0, attack: 0, miss: 1 },
+          level_ranges: [{ min_level: 12, max_level: 12.9 }, { min_level: 15, max_level: 15.9 }, { min_level: 15, max_level: 15.9 }],
+        },
+        {
+          id: 43007, name: "シビュラ精霊記 Random Set", category: "CLASS Ⅳ", life: 100, recover: 0,
+          damage: { justice_critical: 0, justice: 0, attack: 1, miss: 1 },
+          pools: [
+            [{ id: 3, title: "B.B.K.K.B.K.K.", difficulty: 3 }, { id: 407, title: "混沌を越えし我らが神聖なる調律主を讃えよ", difficulty: 3 }],
+            [{ id: 407, title: "混沌を越えし我らが神聖なる調律主を讃えよ", difficulty: 3 }],
+            [{ id: 3, title: "B.B.K.K.B.K.K.", difficulty: 3 }],
+          ],
+        },
+        {
+          id: 40030, name: "Split Set", category: "CLASS SP", life: 1000, recover: 0,
+          damage: { justice_critical: -1, justice: 0, attack: 0, miss: 180 },
+          songs: [{ id: 8020, title: "B.B.K.K.B.K.K.", difficulty: 5 }, { id: 3, title: "B.B.K.K.B.K.K.", difficulty: 3 }, { id: 407, title: "混沌を越えし我らが神聖なる調律主を讃えよ", difficulty: 3 }],
+        },
+      ],
+    },
     failNext: null,           // { status, body, times }
     tokenDelayMs: 0,          // 令牌接口故意慢一点，测并发刷新
   };
@@ -95,6 +123,7 @@ function createMockLxns(options = {}) {
 
   function playerView(p) {
     return { name: p.name, rating: p.rating, friend_code: Number(p.friendCode), level: 1,
+      ...(p.class_emblem ? { class_emblem: p.class_emblem } : {}),
       total_play_count: p.total_play_count, over_power: p.over_power, over_power_progress: p.over_power_progress,
       rating_possession: p.rating_possession, upload_time: "2026-10-13T07:49:32Z" };
   }
@@ -212,6 +241,7 @@ function createMockLxns(options = {}) {
     if (url.pathname === "/api/v0/maimai/song/list") return json(res, 200, state.maimaiSongList);
     if (url.pathname === "/api/v0/chunithm/song/list") return json(res, 200, state.songList);
     if (url.pathname === "/api/v0/chunithm/alias/list") return json(res, 200, state.aliasList);
+    if (url.pathname === "/api/v0/chunithm/course/list") return json(res, 200, state.courseList);
     // 热门谱面：公共接口，却跟开发者接口一样包一层 { success, data }（2026-10-22 实测）
     if (url.pathname === "/api/v0/chunithm/song/popular") {
       const range = url.searchParams.get("range");
@@ -275,9 +305,9 @@ function createMockLxns(options = {}) {
     // reviews：年度总结 { 年份: { data, needsAgree } }；recents：/recents 原样返回的 Score[]（不给就拿 scores 凑）；
     // heatmap：{ 日期: 条数 }
     addPlayer({ friendCode, name, rating = 17, privacy = {}, scores, bests, history = [], ranking = [], reviews = {}, recents, heatmap,
-      total_play_count, over_power, over_power_progress, rating_possession, maimai = null } = {}) {
+      class_emblem, total_play_count, over_power, over_power_progress, rating_possession, maimai = null } = {}) {
       const p = {
-        friendCode: String(friendCode), name, rating,
+        friendCode: String(friendCode), name, rating, class_emblem,
         total_play_count, over_power, over_power_progress, rating_possession,
         privacy: { player: true, scores: true, history: false, ...privacy },
         scores: scores || [score(407, 3, 1007725), score(3, 3, 1009000)],

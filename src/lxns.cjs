@@ -184,6 +184,8 @@ function createLxnsClient(options = {}) {
     // 2026-10-22 实测：公共接口却包了一层 { success, data }；时段是北京时间的整天（period_end 是北京时间零点），
     // updated_at 每小时 05 分变一次；previous_rank 是上一个同样长的时段里的名次，null 是新上榜
     popular: (range) => get("/chunithm/song/popular", { query: { range } }),
+    // 段位表（公共接口，免鉴权）：{ courses: [{ id, name, category, life, recover, damage, songs | level_ranges | pools }] }
+    courseList: () => get("/chunithm/course/list"),
   };
 }
 

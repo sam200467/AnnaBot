@@ -16,6 +16,7 @@ module.exports = [
   require("./chart.cjs"),
   require("./rates.cjs"),
   require("./popular.cjs"),
+  require("./course.cjs"),
   require("./level.cjs"),
   require("./plate.cjs"),
   require("./over-power.cjs"),

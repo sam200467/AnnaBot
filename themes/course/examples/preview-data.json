@@ -1,0 +1,549 @@
+{
+  "view": "category",
+  "category": "CLASS Ⅳ",
+  "emblemId": 4,
+  "courseCount": 7,
+  "courses": [
+    {
+      "id": 40015,
+      "name": "TAP TAP PARADISE Set",
+      "category": "CLASS Ⅳ",
+      "life": 80,
+      "recover": 0,
+      "damage": {
+        "justiceCritical": 0,
+        "justice": 0,
+        "attack": 1,
+        "miss": 1
+      },
+      "mode": "songs",
+      "tracks": [
+        {
+          "kind": "song",
+          "trackNo": 1,
+          "id": 2539,
+          "title": "Ωκεανος",
+          "artist": "cosMo＠暴走P",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14.1,
+          "jacketId": 2539,
+          "jacket": "lxns:jacket/2539",
+          "score": {
+            "score": 1009350,
+            "rank": "sssp",
+            "clear": "brave",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 16.25
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 2,
+          "id": 2138,
+          "title": "NightTheater",
+          "artist": "わかどり",
+          "levelIndex": 3,
+          "level": "14+",
+          "constant": 14.5,
+          "jacketId": 2138,
+          "jacket": "lxns:jacket/2138",
+          "score": {
+            "score": 1008420,
+            "rank": "sss",
+            "clear": "hard",
+            "fullCombo": "fullcombo",
+            "fullChain": null,
+            "rating": 16.59
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 3,
+          "id": 135,
+          "title": "Vallista",
+          "artist": "削除",
+          "levelIndex": 3,
+          "level": "14+",
+          "constant": 14.8,
+          "jacketId": 135,
+          "jacket": "lxns:jacket/135",
+          "score": {
+            "score": 1006180,
+            "rank": "ssp",
+            "clear": "clear",
+            "fullCombo": null,
+            "fullChain": null,
+            "rating": 16.53
+          }
+        }
+      ],
+      "played": 3
+    },
+    {
+      "id": 40016,
+      "name": "ULTIMATE SeelischTact Set",
+      "category": "CLASS Ⅳ",
+      "life": 80,
+      "recover": 10,
+      "damage": {
+        "justiceCritical": 0,
+        "justice": 0,
+        "attack": 1,
+        "miss": 1
+      },
+      "mode": "songs",
+      "tracks": [
+        {
+          "kind": "song",
+          "trackNo": 1,
+          "id": 65,
+          "title": "Anemone",
+          "artist": "ESTi",
+          "levelIndex": 4,
+          "level": "13",
+          "constant": 13.1,
+          "jacketId": 65,
+          "jacket": "lxns:jacket/65",
+          "score": {
+            "score": 1009760,
+            "rank": "sssp",
+            "clear": "catastrophy",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 15.25
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 2,
+          "id": 95,
+          "title": "砂漠のハンティングガール♡",
+          "artist": "海田 明里",
+          "levelIndex": 4,
+          "level": "14",
+          "constant": 14.1,
+          "jacketId": 95,
+          "jacket": "lxns:jacket/95",
+          "score": null
+        },
+        {
+          "kind": "song",
+          "trackNo": 3,
+          "id": 148,
+          "title": "Theme of SeelischTact",
+          "artist": "植松 伸夫",
+          "levelIndex": 4,
+          "level": "14",
+          "constant": 14.3,
+          "jacketId": 148,
+          "jacket": "lxns:jacket/148",
+          "score": {
+            "score": 1009350,
+            "rank": "sssp",
+            "clear": "brave",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 16.45
+          }
+        }
+      ],
+      "played": 2
+    },
+    {
+      "id": 40017,
+      "name": "cubesato Set",
+      "category": "CLASS Ⅳ",
+      "life": 50,
+      "recover": 10,
+      "damage": {
+        "justiceCritical": 0,
+        "justice": 0,
+        "attack": 1,
+        "miss": 1
+      },
+      "mode": "songs",
+      "tracks": [
+        {
+          "kind": "song",
+          "trackNo": 1,
+          "id": 2560,
+          "title": "四月の雨",
+          "artist": "cubesato",
+          "levelIndex": 3,
+          "level": "13+",
+          "constant": 13.9,
+          "jacketId": 2560,
+          "jacket": "lxns:jacket/2560",
+          "score": {
+            "score": 1008420,
+            "rank": "sss",
+            "clear": "hard",
+            "fullCombo": "fullcombo",
+            "fullChain": null,
+            "rating": 15.99
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 2,
+          "id": 2406,
+          "title": "ASH",
+          "artist": "cubesato",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14,
+          "jacketId": 2406,
+          "jacket": "lxns:jacket/2406",
+          "score": {
+            "score": 1006180,
+            "rank": "ssp",
+            "clear": "clear",
+            "fullCombo": null,
+            "fullChain": null,
+            "rating": 15.73
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 3,
+          "id": 51,
+          "title": "My First Phone",
+          "artist": "cubesato",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14,
+          "jacketId": 51,
+          "jacket": "lxns:jacket/51",
+          "score": {
+            "score": 1009760,
+            "rank": "sssp",
+            "clear": "catastrophy",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 16.15
+          }
+        }
+      ],
+      "played": 3
+    },
+    {
+      "id": 40018,
+      "name": "Scratch Set",
+      "category": "CLASS Ⅳ",
+      "life": 80,
+      "recover": 0,
+      "damage": {
+        "justiceCritical": 0,
+        "justice": 0,
+        "attack": 1,
+        "miss": 1
+      },
+      "mode": "songs",
+      "tracks": [
+        {
+          "kind": "song",
+          "trackNo": 1,
+          "id": 797,
+          "title": "ハイセンスナンセンス",
+          "artist": "盛るP",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14.4,
+          "jacketId": 797,
+          "jacket": "lxns:jacket/797",
+          "score": null
+        },
+        {
+          "kind": "song",
+          "trackNo": 2,
+          "id": 2540,
+          "title": "Love's Theme of BADASS ～バッド・アス 愛のテーマ～",
+          "artist": "Hommarju",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14.4,
+          "jacketId": 2540,
+          "jacket": "lxns:jacket/2540",
+          "score": {
+            "score": 1009350,
+            "rank": "sssp",
+            "clear": "brave",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 16.55
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 3,
+          "id": 2542,
+          "title": "Burn it All",
+          "artist": "Cosmograph「勝利の女神：NIKKE」",
+          "levelIndex": 3,
+          "level": "14+",
+          "constant": 14.8,
+          "jacketId": 2542,
+          "jacket": "lxns:jacket/2542",
+          "score": {
+            "score": 1008420,
+            "rank": "sss",
+            "clear": "hard",
+            "fullCombo": "fullcombo",
+            "fullChain": null,
+            "rating": 16.89
+          }
+        }
+      ],
+      "played": 2
+    },
+    {
+      "id": 40019,
+      "name": "CLASS认定 - Ⅳ - Random",
+      "category": "CLASS Ⅳ",
+      "life": 500,
+      "recover": 0,
+      "damage": {
+        "justiceCritical": 0,
+        "justice": 1,
+        "attack": 1,
+        "miss": 1
+      },
+      "mode": "ranges",
+      "tracks": [
+        {
+          "kind": "range",
+          "trackNo": 1,
+          "min": 13.5,
+          "max": 13.9,
+          "label": "13.5 ～ 13.9",
+          "levelHint": "Lv.13+ 随机",
+          "stats": {
+            "total": 320,
+            "played": 9,
+            "sss": 7,
+            "aj": 3
+          }
+        },
+        {
+          "kind": "range",
+          "trackNo": 2,
+          "min": 14,
+          "max": 14.4,
+          "label": "14.0 ～ 14.4",
+          "levelHint": "Lv.14 随机",
+          "stats": {
+            "total": 316,
+            "played": 10,
+            "sss": 9,
+            "aj": 7
+          }
+        },
+        {
+          "kind": "range",
+          "trackNo": 3,
+          "min": 14.5,
+          "max": 14.9,
+          "label": "14.5 ～ 14.9",
+          "levelHint": "Lv.14+ 随机",
+          "stats": {
+            "total": 200,
+            "played": 5,
+            "sss": 4,
+            "aj": 1
+          }
+        }
+      ],
+      "played": null
+    },
+    {
+      "id": 43007,
+      "name": "シビュラ精霊記 Random Set",
+      "category": "CLASS Ⅳ",
+      "life": 100,
+      "recover": 0,
+      "damage": {
+        "justiceCritical": 0,
+        "justice": 0,
+        "attack": 1,
+        "miss": 1
+      },
+      "mode": "pools",
+      "tracks": [
+        {
+          "kind": "pool",
+          "trackNo": 1,
+          "count": 10,
+          "minConstant": 12.8,
+          "maxConstant": 13.9,
+          "constantText": "12.8 ～ 13.9",
+          "levelIndex": 3,
+          "sampleJacketIds": [
+            850,
+            851,
+            852
+          ],
+          "sampleJackets": [
+            "lxns:jacket/850",
+            "lxns:jacket/851",
+            "lxns:jacket/852"
+          ],
+          "sampleTitles": [
+            "《混乱》 ～ Muspell",
+            "《理想》 ～ Cloudland"
+          ],
+          "played": 8,
+          "sss": 7,
+          "aj": 3
+        },
+        {
+          "kind": "pool",
+          "trackNo": 2,
+          "count": 8,
+          "minConstant": 14,
+          "maxConstant": 14.6,
+          "constantText": "14.0 ～ 14.6",
+          "levelIndex": 3,
+          "sampleJacketIds": [
+            854,
+            1030,
+            1032
+          ],
+          "sampleJackets": [
+            "lxns:jacket/854",
+            "lxns:jacket/1030",
+            "lxns:jacket/1032"
+          ],
+          "sampleTitles": [
+            "《運命》 ～ Ray of Hope",
+            "《投影》 ～ Oh My Baby Doll"
+          ],
+          "played": 6,
+          "sss": 6,
+          "aj": 3
+        },
+        {
+          "kind": "pool",
+          "trackNo": 3,
+          "count": 2,
+          "minConstant": 15.1,
+          "maxConstant": 15.2,
+          "constantText": "15.1 ～ 15.2",
+          "levelIndex": 3,
+          "sampleJacketIds": [
+            918,
+            2461
+          ],
+          "sampleJackets": [
+            "lxns:jacket/918",
+            "lxns:jacket/2461"
+          ],
+          "sampleTitles": [
+            "《破滅》 ～ Rhapsody for The End",
+            "《創造》 ～ Cries, beyond The End"
+          ],
+          "played": 2,
+          "sss": 1,
+          "aj": 0
+        }
+      ],
+      "totalPoolSongs": 20,
+      "hintCommand": "/段位 精灵记",
+      "played": null
+    },
+    {
+      "id": 43008,
+      "name": "GIGA Set",
+      "category": "CLASS Ⅳ",
+      "life": 80,
+      "recover": 0,
+      "damage": {
+        "justiceCritical": 0,
+        "justice": 0,
+        "attack": 1,
+        "miss": 1
+      },
+      "mode": "songs",
+      "tracks": [
+        {
+          "kind": "song",
+          "trackNo": 1,
+          "id": 787,
+          "title": "GIGA DRIVE",
+          "artist": "黒沢ダイスケ",
+          "levelIndex": 2,
+          "level": "13+",
+          "constant": 13.6,
+          "jacketId": 787,
+          "jacket": "lxns:jacket/787",
+          "score": {
+            "score": 1006180,
+            "rank": "ssp",
+            "clear": "clear",
+            "fullCombo": null,
+            "fullChain": null,
+            "rating": 15.33
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 2,
+          "id": 157,
+          "title": "ギガンティックO.T.N",
+          "artist": "ギガ",
+          "levelIndex": 3,
+          "level": "14",
+          "constant": 14.1,
+          "jacketId": 157,
+          "jacket": "lxns:jacket/157",
+          "score": {
+            "score": 1009760,
+            "rank": "sssp",
+            "clear": "catastrophy",
+            "fullCombo": "alljustice",
+            "fullChain": null,
+            "rating": 16.25
+          }
+        },
+        {
+          "kind": "song",
+          "trackNo": 3,
+          "id": 2537,
+          "title": "GIGA BLAST",
+          "artist": "Blacklolita",
+          "levelIndex": 3,
+          "level": "15",
+          "constant": 15.1,
+          "jacketId": 2537,
+          "jacket": "lxns:jacket/2537",
+          "score": null
+        }
+      ],
+      "played": 2
+    }
+  ],
+  "scored": true,
+  "hasFullScores": true,
+  "isSelf": true,
+  "player": {
+    "name": "测试玩家",
+    "level": 68,
+    "reborn": 1,
+    "rating": 16.42,
+    "trophy": {
+      "name": "《本能》～ReCoda",
+      "color": "platina"
+    },
+    "classEmblem": {
+      "base": 3,
+      "medal": 4
+    },
+    "plateId": 20002,
+    "characterId": 10090,
+    "plate": "lxns:plate/20002",
+    "character": "lxns:character/10090"
+  },
+  "time": "2026-12-31 23:46",
+  "example": true
+}

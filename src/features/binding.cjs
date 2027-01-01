@@ -48,7 +48,7 @@ const unbind = {
   words: ["解绑", "解綁", "unbind"],
   usage: "/解绑",
   summary: "把名字收回去。之后我就当没见过你。",
-  panel: "把名字收回去",
+  panel: false,   // 面板 20 条上限腾位给 /段位，手打和 /帮助 照常可用
   group: "账号",
   async run(ctx) {
     const entry = ctx.services.bindings.get(ctx.userId);

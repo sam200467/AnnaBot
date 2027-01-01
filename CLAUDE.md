@@ -62,6 +62,7 @@ Anna 平时可能正用「启动Anna.vbs」在后台跑（没有窗口，状态�
 | `src/score-math.cjs` | 单曲 Rating、OVER POWER、分数线和容错的算法（公式照落雪前端，拿真成绩核过），`/谱面分析` 用 |
 | `src/fit-diffs.cjs` | 拟合定数快照（EazyChu），`/拟合定数b30` 用；数据是 `src/data/fit-diffs.json`，由 `tools/build-fit-diffs.cjs` 生成后提交 |
 | `src/chart-stats.cjs` | 日服谱面达成率统计（ChuniSupport 静态 JSON + `data/cache/chunisupport-stats.json` 本地缓存，默认 12 小时自动刷新），`/达成率`（`/鸟率` `/鸟加率` `/aj率`）和 `/谱面分析` 共用 |
+| `src/courses.cjs` | 中二节奏段位表（落雪公共接口 `/chunithm/course/list` + `data/cache/courses.json` 本地缓存，随曲库周期每 6 小时自动刷新），`/段位` 用 |
 | `src/over-power.cjs` | 全曲 OVER POWER 按分类、版本、等级拆开，推荐游玩（OP 还能涨最多），底色条件（按全部曲目已解锁算），`/OP进度` 用 |
 | `src/song-extras.cjs` | 落雪没有的曲目信息：日服上线日期、原创 / 彩绿 / 音击舞萌曲的对应角色、世界观厂牌 labels。数据是 `src/data/song-extras.json`，由 `tools/build-song-extras.cjs` 生成后提交 |
 | `src/song-tags.cjs` | 曲目分类标签：官方分类、世界观厂牌、音击 / 舞萌、BMS；别名和 `has(song, tag)`。数据是 `src/data/song-origins.json`（`tools/build-song-origins.cjs`）和 `src/data/song-bms.json`（`tools/build-song-bms.cjs`），`/分数列表 精灵记` 用 |
@@ -282,6 +283,16 @@ Anna 平时可能正用「启动Anna.vbs」在后台跑（没有窗口，状态�
 - 数据来自 ChuniSupport 静态统计（`data/cache/chunisupport-stats.json` 本地缓存，默认 12 小时自动刷新），纳入日服全曲、全难度（含红黄绿）、按日服定数归档；`official_idx` 对齐落雪曲目 ID 取曲绘与曲师，缺曲绘时展示 `✦ JP` 花押兜底；`/谱面分析` 共用同一份日服统计。
 - 作者选的：角色水之精灵（水の精霊，SUN PLUS，《慈雨》 ～ La Symphonie de Salacia: Agony Movement，立绘取 CHUNITHM Story Wiki）、背景 03 号艾瓦佐夫斯基《黑海（暴风雨初起）》、画框 F1 大都会 1975.1.2297 乌木嵌反向彩绘蓝玻璃水波纹箱式框（离线按奇数节镜像无缝拼成 2 倍横框）。
 - 固定横版 2800×1780，JPEG 76、1.5 倍输出（4200×2670，约 1.45 MB）。抬头右侧只留单格同档中位达成率统计牌（附各难度谱面张数），下方左 1～10、右 11～20 两张平行榜（不足 10 项收为单栏），底板与进度条按水之精灵的冰蓝水母伞裙、白蕾丝头纱、深靛发色与蓝宝石银杖配色。细节见 `themes/rates/README.md`。
+
+## /段位（维斯塔主题）
+
+- `src/features/course.cjs` + `src/courses.cjs` + `themes/course/`（别名 `/段位表`、`/段位认定`、`/课题`、`/course`）。数据来自落雪公共接口 `GET /chunithm/course/list`（免鉴权，缓存在 `data/cache/courses.json`，每 6 小时自动刷新，随版本换代或中途追加课题自动同步，不把课题写死在代码里）。
+- 支持三种用法：
+  1. 按档位查整张段位表：`/段位 1`～`/段位 5`（也认 `Ⅰ`～`Ⅴ`、`i`～`v`、`一`～`五`）、`/段位 无限`（或 `∞` / `6`）、`/段位 sp`，顶部展示勋章/缎带获取条件，逐组列出 `LIFE`、每曲回血、四判定扣/回血（兼容 `Wall Panic!`、`Decade Set`、`DISTORTED JUSTICE` 等负扣血回血规则）与 3 首课题（兼容固定 3 首、定数区间随机、指定曲池随机三种形态）；
+  2. 按课题名或中文俗称查单组详情：如 `/段位 精灵记`（展开 `シビュラ精霊記 Random Set` 三个候选池共 20 首谱面与成绩）、`/段位 WACCA`、`/段位 千夏`；
+  3. 无参数 `/段位`：未绑定回全档位目录指引；已绑定按当前佩戴的段位勋章/缎带（拿齐当前档缎带自动翻到下一档；未佩戴按 Rating）自动挑一档出图。
+- `binding: "none"`、`allowOthers: true`：免绑定可看纯段位表；绑定后叠画玩家单曲最佳成绩、评级封印与 FC/AJ 标记（授权读一次 `/scores`，同时给区间随机统计曲库已打/SSS/AJ 张数；好友码按曲目批量读 `/bests?song_id=`，整档含大曲池时辅以一次 `simpleScores` 统计避免限频）。QQ 指令面板移出低频的 `/解绑`（`panel: false`）腾给 `/段位`。
+- 作者选的：角色火之巫女维斯塔（ウェスタ・グロリオサ・フォティア，《本能》～ ReCoda）、背景 `04` 号比尔施塔特《优胜美地山谷的日落》（1868）、画框 `F3` 大都会 `1975.1.2298` 西西里 17 世纪鎏金波纹夹赤焰斑漆框（对称裁去内外厚金阶后按 `64px` 纤细边动态镜像拼接）。横版宽 `2840`、高度随课题组数动态伸缩（取 4 的整数倍）、JPEG 76、1.5 倍输出（宽 `4260`，约 1.3～1.9 MB）。细节见 `themes/course/README.md`。
 
 ## 落雪接口要点（2026-10-13 用真实密钥实测）
 

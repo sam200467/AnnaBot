@@ -20,6 +20,7 @@ const { loadSongExtras } = require("./song-extras.cjs");
 const { loadSongTags } = require("./song-tags.cjs");
 const { loadFitDiffs } = require("./fit-diffs.cjs");
 const { createChartStats } = require("./chart-stats.cjs");
+const { createCourses } = require("./courses.cjs");
 const { createHistoryStore } = require("./history.cjs");
 
 // needs：只装用得到的部分。工具脚本出个预览图不需要碰绑定库（也就不用解主密钥）。
@@ -32,6 +33,7 @@ async function createServices(config, { log = () => {}, fetchImpl, needs = ["bin
     ...(fetchImpl ? { fetchImpl } : {}),
   });
   const catalog = createCatalog({ lxns, cacheDir: path.join(workDir, "cache"), refreshMs: config.catalogRefreshHours * 60 * 60 * 1000, log });
+  const courses = createCourses({ lxns, cacheDir: path.join(workDir, "cache"), refreshMs: config.catalogRefreshHours * 60 * 60 * 1000, log });
   const maimaiCatalog = createMaimaiCatalog({ lxns, cacheDir: path.join(workDir, "cache"), refreshMs: config.catalogRefreshHours * 60 * 60 * 1000, log });
   const assets = createAssets({ cacheDir: path.join(workDir, "cache", "assets"), log, ...(fetchImpl ? { fetchImpl } : {}) });
   const maimaiAssets = createMaimaiAssets({
@@ -58,7 +60,7 @@ async function createServices(config, { log = () => {}, fetchImpl, needs = ["bin
   // 同步记录：每人一份基线 + 事件，放 data/history/（见 history.cjs）
   const historyStore = createHistoryStore({ dir: path.join(workDir, "history"), log });
   const services = {
-    lxns, oauth, catalog, maimaiCatalog, assets, maimaiAssets, renderer,
+    lxns, oauth, catalog, courses, maimaiCatalog, assets, maimaiAssets, renderer,
     songExtras, songTags, fitDiffs, chartStats, historyStore, vault: null, bindings: null, keySource: "",
   };
 
